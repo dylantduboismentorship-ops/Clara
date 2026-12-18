@@ -6,6 +6,7 @@
  * visit. The details stay in the person's account.
  */
 import { alertsInWords, firstName } from '../src/content/family'
+import { refillLink } from '../src/lib/pharmacyLinks'
 import { MAX_LATE_MS, SENDER, whenText, type Outcome } from './reminders'
 
 export type NoticeKind = 'refill_week' | 'refill_soon' | 'refill_done' | 'appointment' | 'family_welcome'
@@ -62,6 +63,11 @@ export function composeNotice(n: DueNotice, now: Date, siteUrl?: string): string
     case 'refill_week':
     case 'refill_soon':
       if (!n.family_member_id) {
+        const online = refillLink(pharmacy)
+        if (online) {
+          const see = siteUrl ? `See which one in Clara: ${siteUrl}/#/medications` : 'Open Clara to see which one.'
+          return `${hi} One of your medicines runs out ${days}. Refill at ${online.chain}: ${online.url} ${see} ${STOP}`
+        }
         const see = `Open Clara to see which one${pharmacy ? ` and call ${pharmacy}` : ''}`
         return `${hi} A refill is coming up: one of your medicines runs out ${days}. ${siteUrl ? `${see}: ${siteUrl}/#/medications` : `${see}.`} ${STOP}`
       }

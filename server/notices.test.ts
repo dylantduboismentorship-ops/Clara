@@ -21,9 +21,15 @@ const self: DueNotice = {
 const sam: DueNotice = { ...self, family_member_id: 'f1', phone: '+18135550199', recipient_name: 'Sam', plan: 'family' }
 
 describe('refill texts', () => {
-  it('tell the person a refill is coming up without naming the medicine', () => {
+  it('link straight to the chain refill page, without naming the medicine', () => {
     expect(composeNotice(self, NOW, SITE)).toBe(
-      "Hi Pat, it's Clara from In Your Corner. A refill is coming up: one of your medicines runs out in about 6 days. Open Clara to see which one and call CVS: https://hiclara.netlify.app/#/medications Reply STOP to stop texts.",
+      "Hi Pat, it's Clara from In Your Corner. One of your medicines runs out in about 6 days. Refill at CVS: https://www.cvs.com/content/refill See which one in Clara: https://hiclara.netlify.app/#/medications Reply STOP to stop texts.",
+    )
+  })
+
+  it('say to call when the pharmacy has no online refill page', () => {
+    expect(composeNotice({ ...self, data: { ...self.data, pharmacy: 'Northdale Pharmacy' } }, NOW, SITE)).toBe(
+      "Hi Pat, it's Clara from In Your Corner. A refill is coming up: one of your medicines runs out in about 6 days. Open Clara to see which one and call Northdale Pharmacy: https://hiclara.netlify.app/#/medications Reply STOP to stop texts.",
     )
   })
 

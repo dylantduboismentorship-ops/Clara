@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { BellRing, Check, Pencil, Phone, RefreshCw } from 'lucide-react'
+import { BellRing, Check, ExternalLink, Pencil, Phone, RefreshCw } from 'lucide-react'
 import type { Provider } from '../../lib/npi'
 import type { Med } from '../../lib/meds/sources'
+import { refillLink } from '../../lib/pharmacyLinks'
 import { pickedUp, refillStatus, runsOutWords, shortDate, today, type Refill } from '../../lib/refills'
 
 const SUPPLY_CHOICES = [30, 60, 90]
@@ -9,6 +10,7 @@ const SUPPLY_CHOICES = [30, 60, 90]
 /** The refill line under one medicine: start tracking, see when it runs out, and mark progress. */
 export function RefillLine({ med, pharmacies, onChange }: { med: Med; pharmacies: Provider[]; onChange: (r: Refill | undefined) => void }) {
   const [editing, setEditing] = useState(false)
+  const [copied, setCopied] = useState(false)
   const r = med.refill
 
   if (editing) {
@@ -37,6 +39,8 @@ export function RefillLine({ med, pharmacies, onChange }: { med: Med; pharmacies
   const s = refillStatus(r)
   const pharmacy = pharmacies.find((p) => p.npi === r.pharmacyNpi)
   const tel = pharmacy?.phone?.replace(/[^\d+]/g, '')
+  const online = refillLink(pharmacy?.name)
+  const due = s.stage === 'soon' || s.stage === 'out'
   const line = {
     ok: { dot: 'bg-good', text: `Runs out around ${shortDate(s.runsOut)} (${s.daysLeft} days left)` },
     soon: { dot: 'bg-launch', text: `Runs out ${runsOutWords(s.daysLeft)}. Time to ask for a refill.` },
@@ -60,8 +64,22 @@ export function RefillLine({ med, pharmacies, onChange }: { med: Med; pharmacies
         <p className="mt-1 pl-4 text-[14px] text-launch">No refills left on this prescription. Ask your doctor's office for a new one before you run out.</p>
       )}
       <div className="mt-3 flex flex-wrap gap-2 pl-4 print:hidden">
+        {online && due && (
+          <a
+            href={online.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => {
+              // the chain's page asks for the Rx number, so have it ready to paste
+              if (r.rxNumber && navigator.clipboard) navigator.clipboard.writeText(r.rxNumber).then(() => setCopied(true), () => {})
+            }}
+            className="flex items-center gap-1.5 rounded-full bg-action px-4 py-2 text-[14px] text-white hover:bg-[#0077ed]"
+          >
+            <ExternalLink className="h-4 w-4" /> Refill online at {online.chain}
+          </a>
+        )}
         {tel && s.stage !== 'ok' && (
-          <a href={`tel:${tel}`} className="flex items-center gap-1.5 rounded-full bg-action px-4 py-2 text-[14px] text-white hover:bg-[#0077ed]">
+          <a href={`tel:${tel}`} className={online && due ? pill : 'flex items-center gap-1.5 rounded-full bg-action px-4 py-2 text-[14px] text-white hover:bg-[#0077ed]'}>
             <Phone className="h-4 w-4" /> Call {pharmacy!.name}
           </a>
         )}
@@ -79,6 +97,13 @@ export function RefillLine({ med, pharmacies, onChange }: { med: Med; pharmacies
           <Pencil className="h-4 w-4" /> Edit
         </button>
       </div>
+      {online && due && (
+        <p className="mt-2 pl-4 text-[13px] leading-[1.5] text-muted print:hidden" aria-live="polite">
+          {copied
+            ? `Rx number ${r.rxNumber} copied. Paste it on the ${online.chain} page.`
+            : `Opens ${online.chain}'s own site. You place the refill there${r.rxNumber ? `, and Clara copies your Rx number for you` : ''}.`}
+        </p>
+      )}
     </div>
   )
 }

@@ -14,7 +14,7 @@ const FAQS = [
   },
   {
     q: 'How do refill reminders work?',
-    a: "Add the date on your pharmacy label and how many days the medicine lasts. About a week before it runs out, Clara texts you with your pharmacy's number, and again a couple of days before if you haven't asked for it yet. Your pharmacy makes the refill, as always. Tap \"Picked it up\" and Clara starts counting again.",
+    a: "Add the date on your pharmacy label and how many days the medicine lasts. About a week before it runs out, Clara texts you a link to your pharmacy's refill page (CVS, Walgreens, Publix, Walmart, Sam's Club and Costco) or its phone number, and again a couple of days before if you haven't asked for it yet. Your pharmacy makes the refill, as always. Tap \"Picked it up\" and Clara starts counting again.",
   },
   {
     q: 'Is Clara a doctor?',
