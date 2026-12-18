@@ -55,7 +55,8 @@ export default function App() {
 
   // Arriving on a page: start at the top, or at the section the link pointed to
   useEffect(() => {
-    const target = route === 'home' && location.hash.length > 1 && !location.hash.startsWith('#/') ? location.hash : null
+    // Only plain section links (#pricing). A sign-in link arrives as #access_token=..., which isn't a section.
+    const target = route === 'home' && /^#[A-Za-z][\w-]*$/.test(location.hash) ? location.hash : null
     requestAnimationFrame(() => {
       const el = target ? document.querySelector(target) : null
       if (el) el.scrollIntoView()

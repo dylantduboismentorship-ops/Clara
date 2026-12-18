@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, Loader2, Mail, X } from 'lucide-react'
 import BuddyAvatar from './BuddyAvatar'
 import { sendCode, verifyCode } from '../lib/auth'
-import { accountsEnabled } from '../lib/supabase'
+import { accountsEnabled, supabase } from '../lib/supabase'
 
 /**
  * Sign in or create an account with an emailed code. No password to remember.
@@ -19,6 +19,15 @@ export function SignInPanel({ onDone, intro }: { onDone?: () => void; intro?: st
   useEffect(() => {
     if (stage === 'code') codeRef.current?.focus()
   }, [stage])
+
+  // Signed in through the emailed link (in this tab or another): close up and carry on
+  useEffect(() => {
+    if (stage !== 'code' || !supabase) return
+    const { data } = supabase.auth.onAuthStateChange((event, s) => {
+      if (event === 'SIGNED_IN' && s) onDone?.()
+    })
+    return () => data.subscription.unsubscribe()
+  }, [stage, onDone])
 
   if (!accountsEnabled) {
     return (
@@ -76,7 +85,7 @@ export function SignInPanel({ onDone, intro }: { onDone?: () => void; intro?: st
       {error && <p className="mt-3 text-[15px] text-[#c4314b]" role="alert">{error}</p>}
       <button type="submit" disabled={busy || !email} className={`${button} mt-4`}>
         {busy ? <Loader2 className="h-5 w-5 animate-spin" /> : <Mail className="h-5 w-5" />}
-        Email me a sign-in code
+        Email me a sign-in link
       </button>
       <p className="mt-3 text-center text-[13px] text-steel">New here? This creates your account. No password needed.</p>
     </form>
@@ -92,7 +101,10 @@ export function SignInPanel({ onDone, intro }: { onDone?: () => void; intro?: st
       }}
     >
       <p className="text-[17px] leading-[1.5] text-ink">
-        We sent a code to <span className="font-semibold">{email}</span>. It can take a minute to arrive.
+        We emailed <span className="font-semibold">{email}</span>. It can take a minute to arrive.
+      </p>
+      <p className="mt-2 text-[15px] leading-[1.5] text-muted">
+        Tap the sign-in link in that email, or type the code below if the email shows one.
       </p>
       <label className="mt-4 block">
         <span className="mb-2 block text-[15px] font-semibold text-ink">Code from the email</span>

@@ -23,10 +23,16 @@ export function useSession(): { user: User | null; ready: boolean } {
 
 const NOT_READY = 'Accounts are not switched on yet.'
 
-/** Email a 6-digit sign-in code. New emails get an account automatically. */
+/**
+ * Email a sign-in link (and a code, once Clara's own email templates are switched on).
+ * New emails get an account automatically. The link brings people back to this same site.
+ */
 export async function sendCode(email: string) {
   if (!supabase) throw new Error(NOT_READY)
-  const { error } = await supabase.auth.signInWithOtp({ email: email.trim(), options: { shouldCreateUser: true } })
+  const { error } = await supabase.auth.signInWithOtp({
+    email: email.trim(),
+    options: { shouldCreateUser: true, emailRedirectTo: `${location.origin}/` },
+  })
   if (error) throw new Error(friendly(error.message))
 }
 
