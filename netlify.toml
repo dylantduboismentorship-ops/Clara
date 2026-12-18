@@ -1,5 +1,5 @@
 [build]
-  command = "npm run build"
+  command = "node place-uploads.mjs && npm run build"
   publish = "dist"
 
 # Doctor & pharmacy lookup: the national NPI Registry (CMS, free, public, no key).
