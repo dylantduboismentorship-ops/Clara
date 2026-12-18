@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import BuddyAvatar from '../BuddyAvatar'
-import { liveVideo, useLiveClara } from '../../lib/liveClara'
+import { useLiveClara, useLiveVideo } from '../../lib/liveClara'
 import { useClaraTalking } from '../../lib/speak'
 
 /**
@@ -25,15 +25,17 @@ export default function ClaraStage({
   size?: 'lg' | 'md'
 }) {
   const state = useLiveClara(live, hold)
+  const liveVid = useLiveVideo()
   const talking = useClaraTalking()
   const slot = useRef<HTMLDivElement>(null)
   const wrap = useRef<HTMLDivElement>(null)
   const [away, setAway] = useState(false)
   const isLive = state === 'live'
 
-  // put her video into this frame (one video, shared by every Visit Mode screen)
+  // put her video into this frame (one video, shared by every Visit Mode screen) as soon as it
+  // exists: it plays under her portrait while she connects, since Safari won't play it off screen
   useEffect(() => {
-    const v = isLive ? liveVideo() : null
+    const v = live ? liveVid : null
     const el = slot.current
     if (!v || !el) return
     el.appendChild(v)
@@ -41,7 +43,10 @@ export default function ClaraStage({
     return () => {
       if (v.parentElement === el) v.remove()
     }
-  }, [isLive])
+  }, [live, liveVid])
+  useEffect(() => {
+    if (isLive) liveVid?.play().catch(() => {})
+  }, [isLive, liveVid])
 
   useEffect(() => {
     const el = wrap.current
@@ -66,12 +71,12 @@ export default function ClaraStage({
           }
           style={floating || talking ? undefined : ring}
         >
+          <div ref={slot} className="absolute inset-0" />
           <div className={`absolute inset-0 ${isLive ? 'hidden' : ''}`}>
             <div className={`h-full w-full ${talking ? '' : 'breathe'}`}>
               <BuddyAvatar variant="portrait" />
             </div>
           </div>
-          <div ref={slot} className={`absolute inset-0 ${isLive ? '' : 'hidden'}`} />
           {!floating && (state === 'live' || state === 'connecting') && (
             <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-[12px] font-semibold text-ink backdrop-blur">
               <span className={`h-2 w-2 rounded-full ${isLive ? 'bg-[#e0245e]' : 'animate-pulse bg-steel'}`} />
