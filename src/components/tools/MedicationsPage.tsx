@@ -21,9 +21,14 @@ import { useCareTeam } from '../../lib/careTeam'
 import { geneNotes, useMedCheck } from '../../lib/meds/useMedCheck'
 import { loadDrugNames, prettyName, resolveIngredients, suggestNames, type Med } from '../../lib/meds/sources'
 import { sectionName, type DuplicateFinding, type FoodFinding, type PairFinding } from '../../lib/meds/interactions'
+import { useSession } from '../../lib/auth'
+import { useMyPlan } from '../../lib/billing'
+import { RefillLine, RefillTextsNote } from './RefillTracker'
 
 export default function MedicationsPage({ onAsk }: { onAsk: () => void }) {
-  const [team, update] = useCareTeam()
+  const [team, update, { signedIn }] = useCareTeam()
+  const { user } = useSession()
+  const mine = useMyPlan(user?.id)
   const meds = team.meds
   const check = useMedCheck(meds)
   const genes = useMemo(() => geneNotes(meds), [meds])
@@ -47,7 +52,7 @@ export default function MedicationsPage({ onAsk }: { onAsk: () => void }) {
           <h1 className="mt-5 font-display text-[34px] font-semibold leading-[1.1] text-ink sm:text-[44px]">Your medications, all in one place.</h1>
           <p className="mt-3 max-w-[620px] text-[17px] leading-[1.5] text-muted sm:text-[19px] print:hidden">
             Add everything you take: prescriptions, over-the-counter medicines and supplements. Clara checks the official FDA labels
-            to see how they work together.
+            to see how they work together, and keeps track of your refills so you don't run out.
           </p>
           <DisclaimerCard className="mt-6" />
         </section>
@@ -90,9 +95,28 @@ export default function MedicationsPage({ onAsk }: { onAsk: () => void }) {
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
+                <div className="w-full">
+                  <RefillLine
+                    med={m}
+                    pharmacies={team.pharmacies}
+                    onChange={(refill) =>
+                      update((t) => ({
+                        meds: t.meds.map((x) => {
+                          if (x.id !== m.id) return x
+                          const { refill: _old, ...rest } = x
+                          return refill ? { ...rest, refill } : rest
+                        }),
+                      }))
+                    }
+                  />
+                </div>
               </li>
             ))}
           </ul>
+        )}
+
+        {meds.some((m) => m.refill) && (
+          <RefillTextsNote signedIn={signedIn} plan={mine?.plan ?? null} canText={!!team.phone && team.smsOptIn} />
         )}
 
         {meds.length === 0 && (

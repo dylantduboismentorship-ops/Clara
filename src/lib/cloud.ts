@@ -2,6 +2,7 @@ import type { CalendarApp, ReminderId } from './calendar'
 import type { Provider } from './npi'
 import type { Appointment, CareTeam, Channel } from './careTeam'
 import type { Med } from './meds/sources'
+import type { Refill } from './refills'
 import { SMS_CONSENT } from './auth'
 import { supabase } from './supabase'
 
@@ -46,10 +47,46 @@ export type AppointmentRow = {
   status: 'scheduled' | 'cancelled' | 'completed'
 }
 
-export type MedRow = { id: string; name: string; ingredients: Med['ingredients']; dose: string | null }
+export type MedRow = {
+  id: string
+  name: string
+  ingredients: Med['ingredients']
+  dose: string | null
+  pharmacy_npi?: string | null
+  rx_number?: string | null
+  days_supply?: number | null
+  last_filled?: string | null
+  refills_left?: number | null
+  requested_on?: string | null
+}
 
-export const medToRow = (m: Med): MedRow => ({ id: m.id, name: m.name, ingredients: m.ingredients, dose: m.dose?.trim() || null })
-export const medFromRow = (r: MedRow): Med => ({ id: r.id, name: r.name, ingredients: r.ingredients ?? [], ...(r.dose ? { dose: r.dose } : {}) })
+export const medToRow = (m: Med): MedRow => ({
+  id: m.id,
+  name: m.name,
+  ingredients: m.ingredients,
+  dose: m.dose?.trim() || null,
+  pharmacy_npi: m.refill?.pharmacyNpi || null,
+  rx_number: m.refill?.rxNumber?.trim() || null,
+  days_supply: m.refill?.daysSupply ?? null,
+  last_filled: m.refill?.lastFilled ?? null,
+  refills_left: m.refill?.refillsLeft ?? null,
+  requested_on: m.refill?.requestedOn ?? null,
+})
+
+export function medFromRow(r: MedRow): Med {
+  const refill: Refill | undefined =
+    r.days_supply && r.last_filled
+      ? {
+          daysSupply: r.days_supply,
+          lastFilled: r.last_filled,
+          ...(r.pharmacy_npi ? { pharmacyNpi: r.pharmacy_npi } : {}),
+          ...(r.rx_number ? { rxNumber: r.rx_number } : {}),
+          ...(r.refills_left != null ? { refillsLeft: r.refills_left } : {}),
+          ...(r.requested_on ? { requestedOn: r.requested_on } : {}),
+        }
+      : undefined
+  return { id: r.id, name: r.name, ingredients: r.ingredients ?? [], ...(r.dose ? { dose: r.dose } : {}), ...(refill ? { refill } : {}) }
+}
 
 export const localTimeZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/New_York'
 

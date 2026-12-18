@@ -8,9 +8,8 @@ const ROWS: { label: string; chatbot: boolean | string }[] = [
   { label: 'Remembers your doctors, pharmacy and medicines', chatbot: 'Starts over' },
   { label: 'Checks every medicine you take against the others', chatbot: false },
   { label: 'Puts appointments on your calendar', chatbot: false },
-  { label: 'Texts you before visits and when refills are due', chatbot: false },
-  { label: "Helps the whole family manage a parent's care", chatbot: false },
-  { label: 'A real person steps in when it gets hard', chatbot: false },
+  { label: 'Texts you before visits and before a medicine runs out', chatbot: false },
+  { label: 'Keeps family in the loop with their own texts', chatbot: false },
 ]
 
 export default function WhyBuddy() {

@@ -1,18 +1,132 @@
-import { useCallback, useState } from 'react'
-import { ArrowRight, CheckCircle2, CreditCard, Ear, FlaskConical, Loader2, Settings } from 'lucide-react'
+import { useCallback, useEffect, useState } from 'react'
+import { ArrowRight, CheckCircle2, CreditCard, Ear, FlaskConical, Loader2, Settings, Trash2, Users } from 'lucide-react'
 import { AccountGate, ToolShell, longDate } from './ToolShell'
 import { BillingNotReady, PLAN_LABEL, getMyPlan, openBilling, type MyPlan } from '../../lib/billing'
 import { useAllowance, useWatch } from '../../lib/health'
+import { deleteMyAccount, forgetDeleted, justDeleted } from '../../lib/account'
 
 const justPaid = () => /[?&]checkout=done/.test(location.hash)
 
 export default function PlanPage() {
+  const [deleted] = useState(justDeleted)
+  useEffect(() => {
+    if (deleted) forgetDeleted()
+  }, [deleted])
+  if (deleted) {
+    return (
+      <ToolShell icon={<CheckCircle2 className="h-5 w-5 text-good" />} title="Your account has been deleted" intro="Your account and everything in it are gone for good." notice={false}>
+        <section className="mt-8 rounded-[28px] bg-white p-6 sm:p-8" role="status">
+          <p className="text-[17px] leading-[1.6] text-ink">
+            We deleted your account, your health information, your files and recordings, and any plan you had. You won't be
+            charged again. You've also been signed out of this device.
+          </p>
+          <p className="mt-3 text-[15px] leading-[1.6] text-muted">
+            As our <a href="#/privacy" className="text-link hover:underline">Privacy Policy</a> explains, we keep only the record
+            that you agreed to our Terms, and Stripe keeps payment records that tax law requires.
+          </p>
+          <a href="#top" className="mt-6 inline-flex rounded-full bg-action px-6 py-3 text-[17px] text-white hover:bg-[#0077ed]">
+            Back to home
+          </a>
+        </section>
+      </ToolShell>
+    )
+  }
   return (
     <ToolShell icon={<CreditCard className="h-5 w-5 text-action" />} title="Your plan" intro="See your plan, change it, update your card or cancel. Payments are handled securely by Stripe.">
       <AccountGate why="Sign in to see your plan.">
         <Plan />
+        <DeleteAccount />
       </AccountGate>
     </ToolShell>
+  )
+}
+
+/** "Delete my account": closed by default, explains exactly what goes, and needs DELETE typed to confirm. */
+function DeleteAccount() {
+  const [open, setOpen] = useState(false)
+  const [word, setWord] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const ready = word.trim().toUpperCase() === 'DELETE'
+
+  return (
+    <section className="mt-10 rounded-[28px] bg-white p-6 sm:p-8">
+      <h3 className="text-[19px] font-semibold text-ink">Delete your account</h3>
+      <p className="mt-1 text-[15px] leading-[1.55] text-muted">
+        Permanently erase your account and everything you've stored with Clara. See our{' '}
+        <a href="#/privacy" className="text-link hover:underline">Privacy Policy</a>.
+      </p>
+      {!open ? (
+        <button
+          onClick={() => setOpen(true)}
+          className="mt-4 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[16px] text-[#c4314b] ring-1 ring-[#c4314b]/60 hover:bg-[#c4314b]/5"
+        >
+          <Trash2 className="h-4 w-4" /> Delete my account
+        </button>
+      ) : (
+        <form
+          className="mt-5 rounded-[20px] bg-[#c4314b]/[0.06] p-5"
+          onSubmit={(e) => {
+            e.preventDefault()
+            if (!ready || busy) return
+            setBusy(true)
+            setError('')
+            deleteMyAccount(word)
+              .then(() => location.reload())
+              .catch((err) => {
+                setBusy(false)
+                setError((err as Error).message)
+              })
+          }}
+        >
+          <p className="text-[16px] font-semibold text-ink">This can't be undone. Deleting your account will:</p>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-[15px] leading-[1.55] text-ink">
+            <li>erase your profile, doctors, pharmacy, appointments, reminders and medicines</li>
+            <li>erase your lab reports, visit recaps, transcripts and chats with Clara, and every uploaded file</li>
+            <li>end any plan right away, including time left in the month you paid for, and stop all future charges</li>
+            <li>sign you out of this device</li>
+          </ul>
+          <label className="mt-4 block text-[15px] text-ink" htmlFor="delete-confirm">
+            Type <span className="font-semibold">DELETE</span> to confirm
+          </label>
+          <input
+            id="delete-confirm"
+            value={word}
+            onChange={(e) => setWord(e.target.value)}
+            autoComplete="off"
+            autoCapitalize="characters"
+            spellCheck={false}
+            className="mt-2 w-full max-w-[260px] rounded-[12px] bg-white px-4 py-2.5 text-[16px] text-ink ring-1 ring-control focus:outline-none focus:ring-2 focus:ring-[#c4314b]"
+          />
+          {error && (
+            <p className="mt-3 text-[14px] text-[#c4314b]" role="alert">
+              {error}
+            </p>
+          )}
+          <div className="mt-4 flex flex-wrap gap-3">
+            <button
+              type="submit"
+              disabled={!ready || busy}
+              className="inline-flex items-center gap-2 rounded-full bg-[#c4314b] px-5 py-2.5 text-[16px] text-white hover:bg-[#a82a40] disabled:opacity-40"
+            >
+              {busy && <Loader2 className="h-4 w-4 animate-spin" />}
+              Permanently delete my account
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false)
+                setWord('')
+                setError('')
+              }}
+              className="rounded-full px-5 py-2.5 text-[16px] text-ink ring-1 ring-control hover:bg-mist"
+            >
+              Keep my account
+            </button>
+          </div>
+        </form>
+      )}
+    </section>
   )
 }
 
@@ -83,6 +197,11 @@ function Plan() {
             <Next href="#/labs" icon={<FlaskConical className="h-5 w-5 text-purple" />} title="Lab results" text="Upload your latest blood work." />
             <Next href="#/setup" icon={<Settings className="h-5 w-5 text-good" />} title="Your setup" text="Doctors, pharmacy and reminders." />
           </div>
+          {plan.plan === 'family' && (
+            <div className="mt-3">
+              <Next href="#/family" icon={<Users className="h-5 w-5 text-purple" />} title="Family alerts" text="Add up to 5 people for appointment and refill texts." />
+            </div>
+          )}
         </section>
       )}
     </>

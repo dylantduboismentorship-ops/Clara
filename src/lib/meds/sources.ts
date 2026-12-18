@@ -1,3 +1,4 @@
+import type { Refill } from '../refills'
 /**
  * Where medication facts come from. All free U.S. government services that allow
  * calls straight from the browser:
@@ -21,6 +22,8 @@ export type Med = {
   ingredients: Ingredient[]
   /** free text the person adds, e.g. "20 mg at night" */
   dose?: string
+  /** refill tracking, when they turn it on */
+  refill?: Refill
 }
 
 async function json<T>(url: string, f: Fetch): Promise<T> {

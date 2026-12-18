@@ -6,8 +6,8 @@ const FEATURES: { icon: typeof Bell; tint: Tint; title: string; body: string }[]
   {
     icon: CalendarCheck,
     tint: 'blue',
-    title: 'Books and reschedules for you',
-    body: 'Say "move my cardiology visit to next week." Clara finds an open time with the office, books it and updates your calendar.',
+    title: 'A text before every visit',
+    body: 'Add an appointment once. Clara texts you before you go, at the times you pick, so nothing sneaks up on you.',
   },
   {
     icon: Bell,
@@ -18,17 +18,16 @@ const FEATURES: { icon: typeof Bell; tint: Tint; title: string; body: string }[]
   {
     icon: Pill,
     tint: 'purple',
-    title: 'Refills without the phone tag',
-    body: "Clara sends refill requests to your pharmacy, then texts you when it's being filled and when it's ready for pickup.",
+    title: 'Never run out of a medicine',
+    body: "Tell Clara when you last filled it. About a week before it runs out, you get a text with your pharmacy's number.",
   },
 ]
 
-// A little example conversation (illustrative)
+// Example texts from Clara (illustrative). Real texts never name a doctor or a medicine.
 const CHAT: { from: 'you' | 'clara'; text: string; tag?: string }[] = [
-  { from: 'you', text: 'I need to see my cardiologist. Thursday morning if they have it.' },
-  { from: 'clara', text: "Done! You're booked Thursday at 9:30 AM with Dr. Gandhi. It's on your Apple Calendar, and I'll remind you the day before.", tag: 'Booked' },
-  { from: 'you', text: 'Can you refill my blood pressure meds too?' },
-  { from: 'clara', text: "Sent to Walgreens on Henderson Blvd. I'll text you the moment it's ready for pickup.", tag: 'Refill sent' },
+  { from: 'clara', text: "Hi Pat, it's Clara. Reminder: you have an appointment tomorrow at 9:30 AM. Open Clara for the details.", tag: 'On your calendar' },
+  { from: 'clara', text: 'A refill is coming up: one of your medicines runs out in about 6 days. Open Clara to see which one and call Walgreens.', tag: 'Refill reminder' },
+  { from: 'you', text: 'Called them. Picking it up Friday!' },
 ]
 
 export default function Appointments() {
@@ -36,10 +35,10 @@ export default function Appointments() {
     <Section id="appointments" tone="blue">
       <Reveal className="text-center">
         <Kicker>Appointments & refills</Kicker>
-        <H2>Just tell Clara. She'll take care of it.</H2>
+        <H2>Clara remembers, so you don't have to.</H2>
         <Lead className="mx-auto max-w-2xl">
-          Link your doctors and pharmacy once. After that, Clara books, reschedules and refills for you, and keeps your
-          calendar up to date.
+          Add your appointments and medicines once. Clara puts visits on your calendar, texts you before you go, and tells
+          you before a medicine runs out.
         </Lead>
       </Reveal>
 

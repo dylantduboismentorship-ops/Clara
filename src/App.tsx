@@ -20,11 +20,14 @@ import LabsPage from './components/tools/LabsPage'
 import VisitPage from './components/tools/VisitPage'
 import PlanPage from './components/tools/PlanPage'
 import TermsPage from './components/tools/TermsPage'
+import PrivacyPage from './components/tools/PrivacyPage'
+import FamilyPage from './components/tools/FamilyPage'
+import JoinPage from './components/tools/JoinPage'
 import TermsGate from './components/TermsGate'
 import { DisclaimerBar } from './components/Disclaimer'
 import type { PromptId } from './content/buddyScript'
 
-type Route = 'home' | 'setup' | 'dictionary' | 'medications' | 'labs' | 'visit' | 'plan' | 'terms'
+type Route = 'home' | 'setup' | 'dictionary' | 'medications' | 'labs' | 'visit' | 'plan' | 'terms' | 'privacy' | 'family' | 'join'
 const routeOf = (): Route => {
   const h = location.hash
   if (h.startsWith('#/setup')) return 'setup'
@@ -34,6 +37,9 @@ const routeOf = (): Route => {
   if (h.startsWith('#/visit')) return 'visit'
   if (h.startsWith('#/plan')) return 'plan'
   if (h.startsWith('#/terms')) return 'terms'
+  if (h.startsWith('#/privacy')) return 'privacy'
+  if (h.startsWith('#/family')) return 'family'
+  if (h.startsWith('#/join/')) return 'join'
   return 'home'
 }
 
@@ -92,6 +98,12 @@ export default function App() {
         <PlanPage />
       ) : route === 'terms' ? (
         <TermsPage />
+      ) : route === 'privacy' ? (
+        <PrivacyPage />
+      ) : route === 'family' ? (
+        <FamilyPage />
+      ) : route === 'join' ? (
+        <JoinPage key={location.hash} />
       ) : (
         <>
           <main>
@@ -112,8 +124,8 @@ export default function App() {
         </>
       )}
       <BuddyChat open={chatOpen} onOpenChange={setChatOpen} seed={seed} />
-      {/* Read the Terms freely; everywhere else, an account that hasn't agreed is asked to first */}
-      <TermsGate paused={route === 'terms'} />
+      {/* Read the Terms and Privacy Policy freely, and family members joining texts have no account; everywhere else, an account that hasn't agreed is asked to first */}
+      <TermsGate paused={route === 'terms' || route === 'privacy' || route === 'join'} />
     </div>
   )
 }

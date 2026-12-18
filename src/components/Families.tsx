@@ -3,8 +3,8 @@ import { H2, Kicker, Lead, Reveal, Section } from './ui'
 
 // Illustrative dashboard rows
 const ROWS = [
-  { icon: CalendarCheck, label: 'Cardiology follow-up', meta: 'Thu 10:30 AM · ride booked', status: 'Scheduled', color: 'text-action', dot: 'bg-action' },
-  { icon: Pill, label: 'Blood pressure refill', meta: 'Ready Friday at CVS', status: 'Reminder set', color: 'text-action', dot: 'bg-action' },
+  { icon: CalendarCheck, label: 'Cardiology follow-up', meta: 'Thu 10:30 AM · Sam gets a text too', status: 'Scheduled', color: 'text-action', dot: 'bg-action' },
+  { icon: Pill, label: 'Blood pressure refill', meta: 'Runs out in 6 days · CVS', status: 'Reminder set', color: 'text-action', dot: 'bg-action' },
   { icon: Pill, label: '7 medicines checked', meta: 'Last checked today', status: 'Up to date', color: 'text-good', dot: 'bg-good' },
   { icon: ShieldAlert, label: 'Warfarin + ibuprofen', meta: 'Bleeding risk · ask her pharmacist', status: 'To ask', color: 'text-launch', dot: 'bg-launch' },
   { icon: BookOpen, label: '“Atrial fibrillation”', meta: 'Saved from her last visit', status: 'Explained', color: 'text-purple', dot: 'bg-purple' },
@@ -13,7 +13,7 @@ const ROWS = [
 const POINTS = [
   "One place for everyone you look after",
   'Appointments, refills and medicines, all in one place',
-  "Brothers and sisters can share access, with your parent's okay",
+  'Up to 5 family members get a text before visits and refills',
 ]
 
 export default function Families() {

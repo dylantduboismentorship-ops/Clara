@@ -116,7 +116,7 @@ export default function SetupFlow({ onAsk }: { onAsk: () => void }) {
           <Step
             icon={<Bell className="h-5 w-5 text-launch" />}
             title="How should Clara keep you on track?"
-            lead="Every appointment Clara books goes straight onto your calendar, with reminders when you want them."
+            lead="Every appointment you add goes straight onto your calendar, with reminders when you want them."
           >
             <h3 className="text-[19px] font-semibold text-ink">Which calendar do you use?</h3>
             <div className="mt-3 grid gap-3 sm:grid-cols-3">
@@ -162,7 +162,7 @@ export default function SetupFlow({ onAsk }: { onAsk: () => void }) {
           <Step
             icon={<CalendarCheck className="h-5 w-5 text-good" />}
             title="Any appointments coming up?"
-            lead="Add the ones already on the books. From now on you can just tell Clara, and she books it and puts it on your calendar."
+            lead="Add the ones already on the books. Each one goes on your calendar, and Clara texts you before you go."
           >
             <AppointmentForm doctors={team.doctors} onAdd={(a) => update((t) => ({ appointments: [...t.appointments, a].sort(byDate) }))} />
 
@@ -198,8 +198,8 @@ export default function SetupFlow({ onAsk }: { onAsk: () => void }) {
             <div className="mt-8 flex items-start gap-3 rounded-[22px] bg-tint-blue p-5">
               <BuddyAvatar size={40} />
               <p className="text-[15px] leading-[1.5] text-ink">
-                <span className="font-semibold">Or just tell me.</span> "Book me with my cardiologist next Thursday
-                morning." I'll find a time that works, book it with the office, put it on your calendar and remind you.
+                <span className="font-semibold">Booked something new?</span> Add it here any time, from My setup in the menu. I'll
+                put it on your calendar and remind you before you go.
               </p>
             </div>
             <Nav back={() => go(2)} next="Finish setup" onNext={() => go(4)} />

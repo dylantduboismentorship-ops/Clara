@@ -65,7 +65,8 @@ export default function Footer() {
           every interaction. Never start, stop or change a medicine, and never delay or ignore advice from your doctor, because of
           something you read here. Always talk to your doctor or pharmacist before making any health decision. You are
           responsible for the decisions you make. In an emergency, call 911. For a mental health crisis, call or text 988.{' '}
-          <a href="#/terms" className="text-link hover:underline">Read the full Terms of Use and Medical Disclaimer</a>.
+          <a href="#/terms" className="text-link hover:underline">Read the full Terms of Use and Medical Disclaimer</a> and our{' '}
+          <a href="#/privacy" className="text-link hover:underline">Privacy Policy</a>.
         </p>
         <p className="mt-3">
           Statistics on this page come from KFF and The Commonwealth Fund. Examples shown are illustrative.
@@ -78,7 +79,7 @@ export default function Footer() {
                 {l.label}
               </a>
             ))}
-            <a href="#" className="text-ink/80 hover:text-ink hover:underline">Privacy</a>
+            <a href="#/privacy" className="text-ink/80 hover:text-ink hover:underline">Privacy Policy</a>
             <a href="#/terms" className="text-ink/80 hover:text-ink hover:underline">Terms &amp; Medical Disclaimer</a>
           </nav>
         </div>

@@ -50,3 +50,12 @@ export async function recordAgreement(agreedAt = new Date().toISOString()) {
     /* fine */
   }
 }
+
+/** Forgets an agreement ticked on this device but not yet saved (used when an account is deleted). */
+export function forgetPendingAgreement() {
+  try {
+    localStorage.removeItem(PENDING)
+  } catch {
+    /* fine */
+  }
+}

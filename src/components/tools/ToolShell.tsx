@@ -121,11 +121,11 @@ export const longDate = (iso: string | null | undefined) =>
 const UPGRADE: Record<'lab' | 'visit', { title: string; body: string }> = {
   lab: {
     title: "You've used your free lab report.",
-    body: 'Individual ($14.99/mo) explains every lab report you upload, plus Visit Mode, reminders and booking.',
+    body: 'Individual ($14.99/mo) explains every lab report you upload, plus Visit Mode, reminders and refill tracking.',
   },
   visit: {
     title: "You've used your free Visit Mode recap.",
-    body: 'Individual ($14.99/mo) gives you a recap and a debrief with Clara for every appointment, plus lab results, reminders and booking.',
+    body: 'Individual ($14.99/mo) gives you a recap and a debrief with Clara for every appointment, plus lab results, reminders and refill tracking.',
   },
 }
 

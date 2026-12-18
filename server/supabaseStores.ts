@@ -5,6 +5,8 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import type { LabFile, LabRow, LabStore } from './labs'
 import type { VisitRow, VisitStore } from './visits'
 import type { BillingProfile, BillingStore } from './billing'
+import type { AccountStore } from './account'
+import type { FamilyStore, Invite } from './family'
 
 export const BUCKET = 'health-files'
 
@@ -131,6 +133,70 @@ export function billingStore(db: SupabaseClient): BillingStore {
     async saveSubscription(userId, state) {
       const { error } = await db.from('profiles').update(state).eq('id', userId)
       must(error, 'save subscription')
+    },
+  }
+}
+
+/** What "Delete my account" needs: the Stripe customer, the person's files, and the account. */
+export function accountStore(db: SupabaseClient): AccountStore {
+  return {
+    async stripeCustomer(userId) {
+      const { data, error } = await db.from('profiles').select('stripe_customer_id').eq('id', userId).maybeSingle()
+      must(error, 'load billing')
+      return (data as { stripe_customer_id: string | null } | null)?.stripe_customer_id ?? null
+    },
+    async list(prefix) {
+      const out: { name: string; folder: boolean }[] = []
+      for (let offset = 0; ; offset += 1000) {
+        const { data, error } = await db.storage.from(BUCKET).list(prefix, { limit: 1000, offset })
+        must(error, 'list files')
+        for (const item of data ?? []) out.push({ name: item.name, folder: item.id === null })
+        if ((data ?? []).length < 1000) return out
+      }
+    },
+    async removeFiles(paths) {
+      const { error } = await db.storage.from(BUCKET).remove(paths)
+      must(error, 'delete files')
+    },
+    async deleteUser(userId) {
+      const { error } = await db.auth.admin.deleteUser(userId)
+      if (error && !/not.?found/i.test(error.message)) must(error, 'delete account')
+    },
+  }
+}
+
+/** Family invites: find one by its link, record the family member's own consent, send the welcome text. */
+export function familyStore(db: SupabaseClient): FamilyStore {
+  return {
+    async findInvite(token) {
+      const { data: m, error } = await db
+        .from('family_members')
+        .select('id, user_id, name, alerts, phone, sms_opt_in')
+        .eq('invite_token', token)
+        .maybeSingle()
+      must(error, 'load invite')
+      if (!m) return null
+      const { data: p, error: pe } = await db.from('profiles').select('full_name, plan').eq('id', m.user_id).maybeSingle()
+      must(pe, 'load account')
+      if (!p) return null
+      return { ...m, owner_name: p.full_name, owner_plan: p.plan } as Invite
+    },
+    async optIn(id, phone, consentText) {
+      const { error } = await db
+        .from('family_members')
+        .update({ phone, sms_opt_in: true, sms_opt_in_at: new Date().toISOString(), sms_consent_text: consentText })
+        .eq('id', id)
+      must(error, 'save consent')
+    },
+    async queueWelcome(i) {
+      const { error } = await db.from('notices').insert({
+        user_id: i.user_id,
+        family_member_id: i.id,
+        kind: 'family_welcome',
+        dedupe_key: `family_welcome:${i.id}:${new Date().toISOString()}`,
+        data: { alerts: i.alerts },
+      })
+      must(error, 'queue welcome text')
     },
   }
 }

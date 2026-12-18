@@ -324,3 +324,184 @@ describe('terms of use agreements', () => {
     expect(await rows(`select user_id, email from terms_agreements`)).toEqual([{ user_id: null, email: 'a@example.com' }])
   })
 })
+
+describe('deleting an account', () => {
+  it('erases every health record that belonged to it, and nobody else’s', async () => {
+    const both = [A, B]
+    for (const who of both) {
+      await db.query(`insert into appointments (user_id, title, starts_at) values ($1, 'Cardiology', $2)`, [who, inDays(5)])
+      await db.query(`insert into providers (user_id, npi, kind, name) values ($1, '1316375868', 'pharmacy', 'CVS')`, [who])
+      await as(who, () => db.query(`insert into medications (name) values ('Lipitor')`))
+      await as(who, () => db.query(`insert into lab_reports (files) values (array[$1])`, [`${who}/labs/r1/1.jpg`]))
+      const [v] = await as(who, () => rows<{ id: string }>(`insert into visits (provider_name, consent_at) values ('Dr. Patel', now()) returning id`))
+      await db.query(`insert into visit_messages (visit_id, user_id, role, content) values ($1, $2, 'assistant', 'How did it go?')`, [v.id, who])
+    }
+    for (const who of both) {
+      await db.query(`update profiles set plan = 'family' where id = $1`, [who])
+      const [f] = await as(who, () => rows<{ id: string }>(`insert into family_members (name) values ('Sam') returning id`))
+      await db.query(`insert into notices (user_id, family_member_id, kind, dedupe_key) values ($1, $2, 'family_welcome', $3)`, [who, f.id, `w:${who}`])
+    }
+    const tables = ['profiles', 'appointments', 'reminders', 'providers', 'medications', 'lab_reports', 'visits', 'visit_messages', 'family_members', 'notices']
+    const count = async (who: string) => {
+      const out: Record<string, number> = {}
+      for (const t of tables) {
+        const [r] = await rows<{ n: number }>(`select count(*)::int as n from ${t} where ${t === 'profiles' ? 'id' : 'user_id'} = $1`, [who])
+        out[t] = r.n
+      }
+      return out
+    }
+    const before = await count(A)
+    expect(Object.entries(before).filter(([t, n]) => t !== 'reminders' && n === 0)).toEqual([]) // A really had data everywhere
+
+    await db.query(`delete from auth.users where id = $1`, [A])
+    expect(Object.values(await count(A)).every((n) => n === 0)).toBe(true)
+    expect(await count(B)).toEqual(before) // B is untouched
+  })
+})
+
+/* ---------- refill tracking and family alerts ---------- */
+
+// A time zone where it's currently the given hour, so daytime-only texts are testable at any hour
+const zoneAt = (hour: number) => {
+  let off = hour - new Date().getUTCHours()
+  if (off > 14) off -= 24
+  if (off < -12) off += 24
+  return off === 0 ? 'Etc/GMT' : `Etc/GMT${off > 0 ? '-' : '+'}${Math.abs(off)}`
+}
+const localDay = (tz: string, plusDays = 0) =>
+  new Intl.DateTimeFormat('en-CA', { timeZone: tz }).format(new Date(Date.now() + plusDays * 86400000))
+
+async function setUp(plan: 'free' | 'individual' | 'family', hour = 12) {
+  const tz = zoneAt(hour)
+  await db.query(`update profiles set plan = $2, timezone = $3, phone = '+18135550123', sms_opt_in = true, full_name = 'Pat Lee' where id = $1`, [A, plan, tz])
+  await db.query(`insert into providers (user_id, npi, kind, name, phone) values ($1, '1316375868', 'pharmacy', 'CVS', '813-555-0100')`, [A])
+  return tz
+}
+// a medicine that runs out in `left` days
+async function trackedMed(tz: string, left: number, extra = '') {
+  const [m] = await as(A, () =>
+    rows<{ id: string }>(
+      `insert into medications (name, pharmacy_npi, rx_number, days_supply, last_filled${extra ? ', requested_on' : ''})
+       values ('Lisinopril', '1316375868', '1234567', 30, $1${extra ? ', $2' : ''}) returning id`,
+      extra ? [localDay(tz, left - 30), extra] : [localDay(tz, left - 30)],
+    ),
+  )
+  return m.id
+}
+const queue = () => rows<{ queue_refill_notices: number }>(`select queue_refill_notices()`).then((r) => r[0].queue_refill_notices)
+
+describe('refill reminders', () => {
+  it('queues one "running low" text about a week before a medicine runs out, and only once', async () => {
+    const tz = await setUp('individual')
+    await trackedMed(tz, 5)
+    expect(await queue()).toBe(1)
+    expect(await queue()).toBe(0)
+    const [n] = await rows<{ kind: string; family_member_id: string | null; data: Record<string, unknown> }>(`select * from notices`)
+    expect(n).toMatchObject({ kind: 'refill_week', family_member_id: null, data: { days_left: 5, pharmacy: 'CVS', pharmacy_phone: '813-555-0100' } })
+  })
+
+  it('sends a second, closer text when 2 days or fewer are left', async () => {
+    const tz = await setUp('individual')
+    await trackedMed(tz, 1)
+    await queue()
+    expect(await rows(`select kind from notices`)).toEqual([{ kind: 'refill_soon' }])
+  })
+
+  it('stays quiet when there is plenty left, after it ran out, once requested, at night, or on the free plan', async () => {
+    let tz = await setUp('individual')
+    await trackedMed(tz, 20)
+    await trackedMed(tz, -2)
+    await trackedMed(tz, 4, localDay(tz)) // already requested
+    expect(await queue()).toBe(0)
+
+    await db.query(`delete from medications`)
+    tz = zoneAt(23)
+    await db.query(`update profiles set timezone = $2 where id = $1`, [A, tz])
+    await trackedMed(tz, 5)
+    expect(await queue()).toBe(0) // 11 PM where they live
+
+    tz = zoneAt(12)
+    await db.query(`update profiles set timezone = $2, plan = 'free' where id = $1`, [A, tz])
+    await db.query(`delete from medications`)
+    await trackedMed(tz, 5)
+    expect(await queue()).toBe(0)
+  })
+})
+
+describe('family alerts', () => {
+  it('lets only Family accounts add family members, up to 5', async () => {
+    await setUp('individual')
+    await expect(as(A, () => db.query(`insert into family_members (name) values ('Sam')`))).rejects.toThrow(/Family plan/)
+    await db.query(`update profiles set plan = 'family' where id = $1`, [A])
+    for (let i = 0; i < 5; i++) await as(A, () => db.query(`insert into family_members (name, relationship) values ($1, 'son')`, [`Kid ${i}`]))
+    await expect(as(A, () => db.query(`insert into family_members (name) values ('One too many')`))).rejects.toThrow(/up to 5/)
+  })
+
+  it("won't let the account holder sign someone else up for texts", async () => {
+    await setUp('family')
+    await expect(
+      as(A, () => db.query(`insert into family_members (name, phone, sms_opt_in) values ('Sam', '+18135550199', true)`)),
+    ).rejects.toThrow(/agree to texts themselves/)
+    await as(A, () => db.query(`insert into family_members (name) values ('Sam')`))
+    await expect(as(A, () => db.query(`update family_members set sms_opt_in = true, phone = '+18135550199'`))).rejects.toThrow(/agree to texts themselves/)
+    await as(A, () => db.query(`update family_members set alerts = '{refills}', relationship = 'son'`)) // choosing alerts is fine
+    expect(await rows(`select alerts, sms_opt_in from family_members`)).toEqual([{ alerts: ['refills'], sms_opt_in: false }])
+  })
+
+  it("keeps each person's family list private", async () => {
+    await setUp('family')
+    await as(A, () => db.query(`insert into family_members (name) values ('Sam')`))
+    expect(await as(B, () => rows(`select * from family_members`))).toHaveLength(0)
+    expect(await as(B, () => rows(`select * from notices`))).toHaveLength(0)
+    await as(B, () => db.query(`delete from family_members`))
+    expect(await rows(`select * from family_members`)).toHaveLength(1)
+  })
+
+  async function joinedFamily(alerts = '{appointments,refills}') {
+    const [f] = await as(A, () => rows<{ id: string }>(`insert into family_members (name, alerts) values ('Sam', $1) returning id`, [alerts]))
+    await db.query(`update family_members set phone = '+18135550199', sms_opt_in = true where id = $1`, [f.id]) // the server, after Sam agreed
+    return f.id
+  }
+
+  it('copies refill texts to family who agreed, and tells them when it was picked up', async () => {
+    const tz = await setUp('family')
+    const sam = await joinedFamily()
+    await as(A, () => db.query(`insert into family_members (name) values ('Not joined yet')`))
+    const med = await trackedMed(tz, 5)
+    expect(await queue()).toBe(2) // Pat and Sam
+    expect((await rows(`select family_member_id from notices order by family_member_id nulls first`)).map((r) => r.family_member_id)).toEqual([null, sam])
+
+    await as(A, () => db.query(`update medications set last_filled = $2, requested_on = null where id = $1`, [med, localDay(tz)]))
+    expect(await rows(`select kind, family_member_id, data from notices where kind = 'refill_done'`)).toEqual([
+      { kind: 'refill_done', family_member_id: sam, data: { pharmacy: 'CVS' } },
+    ])
+  })
+
+  it('copies appointment reminders to family who want them, once', async () => {
+    await setUp('family')
+    const sam = await joinedFamily('{appointments}')
+    await joinedFamily('{refills}') // wants refills only
+    await db.query(`insert into appointments (user_id, title, starts_at) values ($1, 'Cardiology', $2)`, [A, inDays(1, 15)])
+    const ids = (await rows<{ id: string }>(`select id from reminders`)).map((r) => r.id)
+    await db.query(`select queue_family_appointment_copies($1)`, [ids])
+    await db.query(`select queue_family_appointment_copies($1)`, [ids])
+    const copies = await rows<{ family_member_id: string }>(`select family_member_id from notices where kind = 'appointment'`)
+    expect(copies).toHaveLength(ids.length)
+    expect(copies.every((c) => c.family_member_id === sam)).toBe(true)
+  })
+
+  it("hands each notice to the sender once, with the right person's number", async () => {
+    const tz = await setUp('family')
+    await joinedFamily()
+    await trackedMed(tz, 5)
+    await queue()
+    const got = await rows<{ phone: string; recipient_name: string; owner_name: string; plan: string }>(`select * from claim_due_notices(10) order by family_member_id nulls first`)
+    expect(got.map((g) => [g.phone, g.recipient_name, g.owner_name, g.plan])).toEqual([
+      ['+18135550123', 'Pat Lee', 'Pat Lee', 'family'],
+      ['+18135550199', 'Sam', 'Pat Lee', 'family'],
+    ])
+    expect(await rows(`select * from claim_due_notices(10)`)).toHaveLength(0)
+    await expect(as(A, () => db.query(`select * from claim_due_notices(10)`))).rejects.toThrow(/permission denied/)
+    await expect(as(A, () => db.query(`select queue_refill_notices()`))).rejects.toThrow(/permission denied/)
+  })
+})

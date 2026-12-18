@@ -18,7 +18,7 @@ const STEPS: { n: string; tint: Tint; title: string; body: string }[] = [
     n: '3',
     tint: 'green',
     title: 'Clara reminds you',
-    body: 'A text before every visit and when a refill is due. Nothing is booked or sent until you say okay.',
+    body: 'A text before every visit and before a medicine runs out. Clara never contacts your doctor or pharmacy for you.',
   },
 ]
 
@@ -50,7 +50,7 @@ export default function HowItWorks() {
         <div className="mx-auto mt-8 flex max-w-2xl items-center justify-center gap-3 text-center">
           <UserCheck className="h-5 w-5 shrink-0 text-action" strokeWidth={1.75} />
           <Lead className="mt-0 text-[17px] sm:text-[17px]">
-            And if something gets complicated, a real person on our team steps in.
+            And if you get stuck, a real person on our team can help.
           </Lead>
         </div>
       </Reveal>

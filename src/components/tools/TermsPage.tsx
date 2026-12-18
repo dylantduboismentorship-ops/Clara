@@ -94,14 +94,27 @@ const SECTIONS: { title: string; body: ReactNode }[] = [
     ),
   },
   {
-    title: '7. Appointments, refills and reminders',
+    title: '7. Appointments, refills, reminders and family alerts',
     body: (
-      <p>
-        {A} helps you request appointments and refills and sends reminders, but you approve every request before it goes out, and
-        the decision to book, fill or change anything belongs to your doctor's office or pharmacy. {CO} does not guarantee that any
-        request will be received, accepted or completed, or that any reminder will arrive on time. Keep track of your own
-        appointments and medicines, and contact your doctor's office or pharmacy directly whenever timing matters.
-      </p>
+      <>
+        <p>
+          {A} does not book appointments, order refills or contact your doctors or pharmacy for you. You book appointments and
+          request refills yourself. {A} keeps track of what you enter and sends reminders. Refill reminders are estimates based on
+          the fill date and days' supply you enter, so they are only as accurate as that information, and your pharmacy decides
+          when a prescription can be refilled.
+        </p>
+        <p>
+          On the Family plan you can add up to 5 family members to get text alerts. Each family member agrees to texts themselves,
+          on their own phone, and can stop them at any time by replying STOP. You choose which alerts they get. These texts say
+          that you have an appointment or that a medicine is running low, but never name a doctor, a medicine or the reason for a
+          visit. By adding someone, you confirm you want them to know this. Removing them stops their texts.
+        </p>
+        <p>
+          {CO} does not guarantee that any reminder or alert will arrive, or arrive on time. Texts can be delayed or lost by phone
+          carriers. Keep track of your own appointments and medicines, and contact your doctor's office or pharmacy directly
+          whenever timing matters.
+        </p>
+      </>
     ),
   },
   {

@@ -16,9 +16,9 @@ const CALLOUTS: {
   {
     icon: CircleCheck,
     tint: 'green',
-    title: 'Refill ready',
+    title: 'Refill coming up',
     detail: 'Blood pressure meds',
-    highlight: 'Pick up after 3 PM',
+    highlight: 'Runs out in 6 days',
     position: 'lg:left-0 lg:top-[10%]',
     delay: '0s',
   },

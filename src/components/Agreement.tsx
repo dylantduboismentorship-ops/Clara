@@ -5,7 +5,7 @@ const A = BRAND.assistant
 
 /**
  * The agreement checkbox. Same words as AGREEMENT_TEXT in content/legal.ts (that copy is what gets saved),
- * with the Terms as a link that opens in a new tab so nothing typed here is lost.
+ * with the Terms and Privacy Policy as links that open in a new tab so nothing typed here is lost.
  */
 export function AgreementCheckbox({ checked, onChange }: { checked: boolean; onChange: (v: boolean) => void }) {
   return (
@@ -23,6 +23,10 @@ export function AgreementCheckbox({ checked, onChange }: { checked: boolean; onC
         I agree to the{' '}
         <a href="/#/terms" target="_blank" rel="noopener" className="font-semibold text-link hover:underline">
           Terms of Use and Medical Disclaimer
+        </a>{' '}
+        and the{' '}
+        <a href="/#/privacy" target="_blank" rel="noopener" className="font-semibold text-link hover:underline">
+          Privacy Policy
         </a>
         , and I release and hold harmless {LEGAL.company}, its owners and its technology providers from any claim arising from
         decisions I make using {A}.

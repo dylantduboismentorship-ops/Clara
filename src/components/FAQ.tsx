@@ -6,15 +6,15 @@ import { H2, Kicker, Reveal, Section } from './ui'
 const FAQS = [
   {
     q: 'How is Clara different from other AI tools?',
-    a: "Other AI tools answer a question and forget you. Clara remembers your doctors, pharmacy and medicines, books your appointments, puts them on your calendar, texts you before you go, watches your refills, and checks every new medicine against the ones you already take.",
+    a: "Other AI tools answer a question and forget you. Clara remembers your doctors, pharmacy and medicines, puts your appointments on your calendar, texts you before you go, tells you before a medicine runs out, and checks every new medicine against the ones you already take.",
   },
   {
-    q: 'Will Clara send anything without asking me?',
-    a: 'Never. You approve every booking and request before it goes out, and you can turn text reminders off at any time by replying STOP.',
+    q: 'Will Clara contact my doctor or pharmacy?',
+    a: "No. Clara never calls, books or orders anything for you. Clara texts only you, and the family members who agreed to texts, and you can stop texts any time by replying STOP.",
   },
   {
-    q: 'How does Clara book appointments and refills for me?',
-    a: "When your doctor's office or pharmacy takes requests online, Clara uses their own booking or refill system. When they don't, Clara calls them for you, and uses the pharmacy's automated refill line when there is one. Either way, nothing is booked or changed without your okay, you get a text when it's done, and a real person steps in if anything gets stuck.",
+    q: 'How do refill reminders work?',
+    a: "Add the date on your pharmacy label and how many days the medicine lasts. About a week before it runs out, Clara texts you with your pharmacy's number, and again a couple of days before if you haven't asked for it yet. Your pharmacy makes the refill, as always. Tap \"Picked it up\" and Clara starts counting again.",
   },
   {
     q: 'Is Clara a doctor?',
@@ -34,11 +34,11 @@ const FAQS = [
   },
   {
     q: 'Is my health information safe?',
-    a: "Your information is encrypted, only you can see your account, and you decide who else does. We will never sell your data. The dictionary and medication check work without an account.",
+    a: "Your information is encrypted and only you can see your account. Family members you add get only the texts you pick, which never name a doctor, a medicine or a reason for a visit. We will never sell your data. The dictionary and medication check work without an account.",
   },
   {
     q: "I'm not good with technology. Can I still use Clara?",
-    a: 'Yes. If you can take a photo or send a text, you can use Clara. You can also just call.',
+    a: 'Yes. If you can take a photo or read a text, you can use Clara. And on the Family plan, a son or daughter can get the same reminders you do.',
   },
   {
     q: 'Are lab results and Visit Mode free?',

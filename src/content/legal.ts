@@ -22,7 +22,7 @@ export const LEGAL = {
   supportEmail: '',
 }
 
-export const TERMS_VERSION = '2026-12-18.2'
+export const TERMS_VERSION = '2026-12-18.3'
 
 /** The one-line disclaimer used across the site. */
 export const NOT_MEDICAL_ADVICE = `${BRAND.assistant} is an AI assistant, not a doctor, nurse or pharmacist. Nothing on this site is medical advice. Always check with your doctor or pharmacist before making any health decision. In an emergency, call 911.`

@@ -8,7 +8,7 @@ const TOPICS: { id: PromptId; icon: typeof Pill; tint: Tint; title: string; body
     icon: CalendarCheck,
     tint: 'blue',
     title: 'I need to see a doctor',
-    body: 'Clara books it, puts it on your calendar and reminds you before you go.',
+    body: 'Clara puts it on your calendar and texts you before you go.',
   },
   {
     id: 'meds',

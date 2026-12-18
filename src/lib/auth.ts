@@ -55,13 +55,7 @@ function friendly(msg: string) {
   return msg
 }
 
-/** US mobile numbers → +1XXXXXXXXXX. Returns null if it isn't a usable number. */
-export function toE164(input: string): string | null {
-  const d = input.replace(/\D/g, '')
-  if (d.length === 10) return `+1${d}`
-  if (d.length === 11 && d.startsWith('1')) return `+${d}`
-  return null
-}
+export { toE164 } from './phone'
 
 /** The exact words people agree to for texts (US carriers require clear opt-in language). */
 export const SMS_CONSENT =
