@@ -1,0 +1,17 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Doctor & pharmacy lookup: the national NPI Registry (CMS, free, public, no key).
+# It doesn't allow direct browser calls, so the site proxies it at /api/npi.
+# Query parameters are passed through to the registry.
+[[redirects]]
+  from = "/api/npi"
+  to = "https://npiregistry.cms.hhs.gov/api/"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

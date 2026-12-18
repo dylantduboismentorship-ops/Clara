@@ -1,0 +1,1223 @@
+{
+ "source": "CPIC (cpicpgx.org), CC0",
+ "built": "2026-12-17",
+ "drugs": {
+  "103": {
+   "drug": "mercaptopurine",
+   "genes": [
+    {
+     "gene": "TPMT",
+     "level": "A",
+     "fdaLabel": "Testing Recommended"
+    },
+    {
+     "gene": "NUDT15",
+     "level": "A",
+     "fdaLabel": "Testing Recommended"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251442"
+  },
+  "154": {
+   "drug": "acenocoumarol",
+   "genes": [
+    {
+     "gene": "CYP2C9",
+     "level": "B"
+    },
+    {
+     "gene": "CYP4F2",
+     "level": "B"
+    }
+   ]
+  },
+  "519": {
+   "drug": "allopurinol",
+   "genes": [
+    {
+     "gene": "HLA-B",
+     "level": "A",
+     "fdaLabel": "Testing Recommended"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251446"
+  },
+  "641": {
+   "drug": "amikacin",
+   "genes": [
+    {
+     "gene": "MT-RNR1",
+     "level": "A",
+     "fdaLabel": "Actionable PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251466"
+  },
+  "704": {
+   "drug": "amitriptyline",
+   "genes": [
+    {
+     "gene": "CYP2C19",
+     "level": "A"
+    },
+    {
+     "gene": "CYP2D6",
+     "level": "A",
+     "fdaLabel": "Informative PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251445"
+  },
+  "1256": {
+   "drug": "azathioprine",
+   "genes": [
+    {
+     "gene": "TPMT",
+     "level": "A",
+     "fdaLabel": "Testing Recommended"
+    },
+    {
+     "gene": "NUDT15",
+     "level": "A",
+     "fdaLabel": "Testing Recommended"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251442"
+  },
+  "2002": {
+   "drug": "carbamazepine",
+   "genes": [
+    {
+     "gene": "HLA-A",
+     "level": "A",
+     "fdaLabel": "Actionable PGx"
+    },
+    {
+     "gene": "HLA-B",
+     "level": "A",
+     "fdaLabel": "Testing Required"
+    },
+    {
+     "gene": "SCN1A",
+     "level": "B"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251448"
+  },
+  "2556": {
+   "drug": "citalopram",
+   "genes": [
+    {
+     "gene": "CYP2C19",
+     "level": "A",
+     "fdaLabel": "Actionable PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251452"
+  },
+  "2597": {
+   "drug": "clomipramine",
+   "genes": [
+    {
+     "gene": "CYP2C19",
+     "level": "B"
+    },
+    {
+     "gene": "CYP2D6",
+     "level": "B",
+     "fdaLabel": "Informative PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251445"
+  },
+  "2670": {
+   "drug": "codeine",
+   "genes": [
+    {
+     "gene": "CYP2D6",
+     "level": "A",
+     "fdaLabel": "Actionable PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251454"
+  },
+  "3108": {
+   "drug": "dapsone",
+   "genes": [
+    {
+     "gene": "G6PD",
+     "level": "A",
+     "fdaLabel": "Actionable PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251450"
+  },
+  "3247": {
+   "drug": "desipramine",
+   "genes": [
+    {
+     "gene": "CYP2D6",
+     "level": "B",
+     "fdaLabel": "Informative PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251445"
+  },
+  "3328": {
+   "drug": "dibekacin",
+   "genes": [
+    {
+     "gene": "MT-RNR1",
+     "level": "A"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251466"
+  },
+  "3638": {
+   "drug": "doxepin",
+   "genes": [
+    {
+     "gene": "CYP2C19",
+     "level": "B",
+     "fdaLabel": "Informative PGx"
+    },
+    {
+     "gene": "CYP2D6",
+     "level": "B",
+     "fdaLabel": "Informative PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251445"
+  },
+  "3920": {
+   "drug": "enflurane",
+   "genes": [
+    {
+     "gene": "CACNA1S",
+     "level": "A"
+    },
+    {
+     "gene": "RYR1",
+     "level": "A"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251460"
+  },
+  "4492": {
+   "drug": "fluorouracil",
+   "genes": [
+    {
+     "gene": "DPYD",
+     "level": "A",
+     "fdaLabel": "Testing Required"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251462"
+  },
+  "4502": {
+   "drug": "flurbiprofen",
+   "genes": [
+    {
+     "gene": "CYP2C9",
+     "level": "A",
+     "fdaLabel": "Actionable PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251464"
+  },
+  "5095": {
+   "drug": "halothane",
+   "genes": [
+    {
+     "gene": "CACNA1S",
+     "level": "A"
+    },
+    {
+     "gene": "RYR1",
+     "level": "A"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251460"
+  },
+  "5470": {
+   "drug": "hydralazine",
+   "genes": [
+    {
+     "gene": "NAT2",
+     "level": "A",
+     "fdaLabel": "Actionable PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166416361"
+  },
+  "5489": {
+   "drug": "hydrocodone",
+   "genes": [
+    {
+     "gene": "CYP2D6",
+     "level": "B"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251454"
+  },
+  "5640": {
+   "drug": "ibuprofen",
+   "genes": [
+    {
+     "gene": "CYP2C9",
+     "level": "A"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251464"
+  },
+  "5691": {
+   "drug": "imipramine",
+   "genes": [
+    {
+     "gene": "CYP2C19",
+     "level": "B"
+    },
+    {
+     "gene": "CYP2D6",
+     "level": "B",
+     "fdaLabel": "Informative PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251445"
+  },
+  "6026": {
+   "drug": "isoflurane",
+   "genes": [
+    {
+     "gene": "RYR1",
+     "level": "A",
+     "fdaLabel": "Actionable PGx"
+    },
+    {
+     "gene": "CACNA1S",
+     "level": "A",
+     "fdaLabel": "Actionable PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251460"
+  },
+  "6099": {
+   "drug": "kanamycin",
+   "genes": [
+    {
+     "gene": "MT-RNR1",
+     "level": "A"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251466"
+  },
+  "6472": {
+   "drug": "lovastatin",
+   "genes": [
+    {
+     "gene": "SLCO1B1",
+     "level": "A"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166264281"
+  },
+  "6857": {
+   "drug": "methoxyflurane",
+   "genes": [
+    {
+     "gene": "CACNA1S",
+     "level": "A"
+    },
+    {
+     "gene": "RYR1",
+     "level": "A"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251460"
+  },
+  "6878": {
+   "drug": "methylene blue",
+   "genes": [
+    {
+     "gene": "G6PD",
+     "level": "A",
+     "fdaLabel": "Actionable PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251450"
+  },
+  "6918": {
+   "drug": "metoprolol",
+   "genes": [
+    {
+     "gene": "CYP2D6",
+     "level": "B",
+     "fdaLabel": "Informative PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166343383"
+  },
+  "7145": {
+   "drug": "mycophenolic acid",
+   "genes": [
+    {
+     "gene": "HPRT1",
+     "level": "B",
+     "fdaLabel": "Actionable PGx"
+    }
+   ]
+  },
+  "7299": {
+   "drug": "neomycin",
+   "genes": [
+    {
+     "gene": "MT-RNR1",
+     "level": "A",
+     "fdaLabel": "Actionable PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251466"
+  },
+  "7337": {
+   "drug": "netilmicin",
+   "genes": [
+    {
+     "gene": "MT-RNR1",
+     "level": "A"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251466"
+  },
+  "7454": {
+   "drug": "nitrofurantoin",
+   "genes": [
+    {
+     "gene": "G6PD",
+     "level": "A",
+     "fdaLabel": "Actionable PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251450"
+  },
+  "7531": {
+   "drug": "nortriptyline",
+   "genes": [
+    {
+     "gene": "CYP2D6",
+     "level": "A",
+     "fdaLabel": "Informative PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251445"
+  },
+  "7646": {
+   "drug": "omeprazole",
+   "genes": [
+    {
+     "gene": "CYP2C19",
+     "level": "A",
+     "fdaLabel": "Informative PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251441"
+  },
+  "7934": {
+   "drug": "paromomycin",
+   "genes": [
+    {
+     "gene": "MT-RNR1",
+     "level": "A"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251466"
+  },
+  "8150": {
+   "drug": "phenprocoumon",
+   "genes": [
+    {
+     "gene": "CYP4F2",
+     "level": "B"
+    }
+   ]
+  },
+  "8183": {
+   "drug": "phenytoin",
+   "genes": [
+    {
+     "gene": "CYP2C9",
+     "level": "A",
+     "fdaLabel": "Actionable PGx"
+    },
+    {
+     "gene": "HLA-B",
+     "level": "A",
+     "fdaLabel": "Actionable PGx"
+    },
+    {
+     "gene": "SCN1A",
+     "level": "B"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251461"
+  },
+  "8331": {
+   "drug": "pimozide",
+   "genes": [
+    {
+     "gene": "CYP2D6",
+     "level": "A/B",
+     "fdaLabel": "Testing Required"
+    }
+   ]
+  },
+  "8356": {
+   "drug": "piroxicam",
+   "genes": [
+    {
+     "gene": "CYP2C9",
+     "level": "A",
+     "fdaLabel": "Actionable PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251464"
+  },
+  "8687": {
+   "drug": "primaquine",
+   "genes": [
+    {
+     "gene": "G6PD",
+     "level": "A",
+     "fdaLabel": "Testing Required"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251450"
+  },
+  "10109": {
+   "drug": "streptomycin",
+   "genes": [
+    {
+     "gene": "MT-RNR1",
+     "level": "A",
+     "fdaLabel": "Actionable PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251466"
+  },
+  "10154": {
+   "drug": "succinylcholine",
+   "genes": [
+    {
+     "gene": "CACNA1S",
+     "level": "A",
+     "fdaLabel": "Actionable PGx"
+    },
+    {
+     "gene": "RYR1",
+     "level": "A",
+     "fdaLabel": "Actionable PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251460"
+  },
+  "10324": {
+   "drug": "tamoxifen",
+   "genes": [
+    {
+     "gene": "CYP2D6",
+     "level": "A",
+     "fdaLabel": "Informative PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251458"
+  },
+  "10390": {
+   "drug": "tetrabenazine",
+   "genes": [
+    {
+     "gene": "CYP2D6",
+     "level": "A/B",
+     "fdaLabel": "Testing Required"
+    }
+   ]
+  },
+  "10485": {
+   "drug": "thioguanine",
+   "genes": [
+    {
+     "gene": "TPMT",
+     "level": "A",
+     "fdaLabel": "Testing Recommended"
+    },
+    {
+     "gene": "NUDT15",
+     "level": "A",
+     "fdaLabel": "Testing Recommended"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251442"
+  },
+  "10627": {
+   "drug": "tobramycin",
+   "genes": [
+    {
+     "gene": "MT-RNR1",
+     "level": "A",
+     "fdaLabel": "Actionable PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251466"
+  },
+  "10638": {
+   "drug": "toluidine blue",
+   "genes": [
+    {
+     "gene": "G6PD",
+     "level": "A"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251450"
+  },
+  "10689": {
+   "drug": "tramadol",
+   "genes": [
+    {
+     "gene": "CYP2D6",
+     "level": "A",
+     "fdaLabel": "Actionable PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251454"
+  },
+  "10834": {
+   "drug": "trimipramine",
+   "genes": [
+    {
+     "gene": "CYP2C19",
+     "level": "B"
+    },
+    {
+     "gene": "CYP2D6",
+     "level": "B",
+     "fdaLabel": "Informative PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251445"
+  },
+  "11118": {
+   "drug": "valproic acid",
+   "genes": [
+    {
+     "gene": "POLG",
+     "level": "A/B",
+     "fdaLabel": "Testing Required"
+    },
+    {
+     "gene": "ABL2",
+     "level": "B"
+    },
+    {
+     "gene": "ASL",
+     "level": "B"
+    },
+    {
+     "gene": "ASS1",
+     "level": "B"
+    },
+    {
+     "gene": "CPS1",
+     "level": "B"
+    },
+    {
+     "gene": "NAGS",
+     "level": "B"
+    },
+    {
+     "gene": "OTC",
+     "level": "B",
+     "fdaLabel": "Actionable PGx"
+    }
+   ]
+  },
+  "11289": {
+   "drug": "warfarin",
+   "genes": [
+    {
+     "gene": "CYP4F2",
+     "level": "A"
+    },
+    {
+     "gene": "VKORC1",
+     "level": "A",
+     "fdaLabel": "Actionable PGx"
+    },
+    {
+     "gene": "CYP2C9",
+     "level": "A",
+     "fdaLabel": "Actionable PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251465"
+  },
+  "17128": {
+   "drug": "lansoprazole",
+   "genes": [
+    {
+     "gene": "CYP2C19",
+     "level": "A",
+     "fdaLabel": "Informative PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251441"
+  },
+  "20890": {
+   "drug": "lornoxicam",
+   "genes": [
+    {
+     "gene": "CYP2C9",
+     "level": "A"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251464"
+  },
+  "26225": {
+   "drug": "ondansetron",
+   "genes": [
+    {
+     "gene": "CYP2D6",
+     "level": "A",
+     "fdaLabel": "No Clinical PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251457"
+  },
+  "27340": {
+   "drug": "desflurane",
+   "genes": [
+    {
+     "gene": "CACNA1S",
+     "level": "A",
+     "fdaLabel": "Actionable PGx"
+    },
+    {
+     "gene": "RYR1",
+     "level": "A",
+     "fdaLabel": "Actionable PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251460"
+  },
+  "27392": {
+   "drug": "tropisetron",
+   "genes": [
+    {
+     "gene": "CYP2D6",
+     "level": "A"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251457"
+  },
+  "32624": {
+   "drug": "oxcarbazepine",
+   "genes": [
+    {
+     "gene": "HLA-B",
+     "level": "A",
+     "fdaLabel": "Testing Recommended"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251448"
+  },
+  "32937": {
+   "drug": "paroxetine",
+   "genes": [
+    {
+     "gene": "CYP2D6",
+     "level": "A"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251452"
+  },
+  "32968": {
+   "drug": "clopidogrel",
+   "genes": [
+    {
+     "gene": "CYP2C19",
+     "level": "A",
+     "fdaLabel": "Actionable PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251443"
+  },
+  "35636": {
+   "drug": "risperidone",
+   "genes": [
+    {
+     "gene": "CYP2D6",
+     "level": "B",
+     "fdaLabel": "No Clinical PGx"
+    }
+   ]
+  },
+  "36437": {
+   "drug": "sertraline",
+   "genes": [
+    {
+     "gene": "CYP2C19",
+     "level": "A"
+    },
+    {
+     "gene": "CYP2B6",
+     "level": "B"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251452"
+  },
+  "36453": {
+   "drug": "sevoflurane",
+   "genes": [
+    {
+     "gene": "CACNA1S",
+     "level": "A",
+     "fdaLabel": "Actionable PGx"
+    },
+    {
+     "gene": "RYR1",
+     "level": "A",
+     "fdaLabel": "Actionable PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251460"
+  },
+  "36567": {
+   "drug": "simvastatin",
+   "genes": [
+    {
+     "gene": "SLCO1B1",
+     "level": "A"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166264281"
+  },
+  "37790": {
+   "drug": "tenoxicam",
+   "genes": [
+    {
+     "gene": "CYP2C9",
+     "level": "A"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251464"
+  },
+  "38400": {
+   "drug": "atomoxetine",
+   "genes": [
+    {
+     "gene": "CYP2D6",
+     "level": "A",
+     "fdaLabel": "Actionable PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251459"
+  },
+  "39786": {
+   "drug": "venlafaxine",
+   "genes": [
+    {
+     "gene": "CYP2D6",
+     "level": "B",
+     "fdaLabel": "Informative PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251452"
+  },
+  "40790": {
+   "drug": "pantoprazole",
+   "genes": [
+    {
+     "gene": "CYP2C19",
+     "level": "A",
+     "fdaLabel": "Actionable PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251441"
+  },
+  "41127": {
+   "drug": "fluvastatin",
+   "genes": [
+    {
+     "gene": "SLCO1B1",
+     "level": "A"
+    },
+    {
+     "gene": "CYP2C9",
+     "level": "A"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166264281"
+  },
+  "41493": {
+   "drug": "meloxicam",
+   "genes": [
+    {
+     "gene": "CYP2C9",
+     "level": "A",
+     "fdaLabel": "Informative PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251464"
+  },
+  "42316": {
+   "drug": "tacrolimus",
+   "genes": [
+    {
+     "gene": "CYP3A5",
+     "level": "A"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251451"
+  },
+  "42355": {
+   "drug": "fluvoxamine",
+   "genes": [
+    {
+     "gene": "CYP2D6",
+     "level": "B",
+     "fdaLabel": "Actionable PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251452"
+  },
+  "42463": {
+   "drug": "pravastatin",
+   "genes": [
+    {
+     "gene": "SLCO1B1",
+     "level": "A"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166264281"
+  },
+  "51499": {
+   "drug": "irinotecan",
+   "genes": [
+    {
+     "gene": "UGT1A1",
+     "level": "A",
+     "fdaLabel": "Testing Recommended"
+    }
+   ]
+  },
+  "72236": {
+   "drug": "fosphenytoin",
+   "genes": [
+    {
+     "gene": "CYP2C9",
+     "level": "A",
+     "fdaLabel": "Actionable PGx"
+    },
+    {
+     "gene": "HLA-B",
+     "level": "A",
+     "fdaLabel": "Actionable PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251461"
+  },
+  "83367": {
+   "drug": "atorvastatin",
+   "genes": [
+    {
+     "gene": "SLCO1B1",
+     "level": "A"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166264281"
+  },
+  "89013": {
+   "drug": "aripiprazole",
+   "genes": [
+    {
+     "gene": "CYP2D6",
+     "level": "B",
+     "fdaLabel": "Actionable PGx"
+    }
+   ]
+  },
+  "121243": {
+   "drug": "voriconazole",
+   "genes": [
+    {
+     "gene": "CYP2C19",
+     "level": "A",
+     "fdaLabel": "Informative PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251456"
+  },
+  "140587": {
+   "drug": "celecoxib",
+   "genes": [
+    {
+     "gene": "CYP2C9",
+     "level": "A",
+     "fdaLabel": "Actionable PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251464"
+  },
+  "190521": {
+   "drug": "abacavir",
+   "genes": [
+    {
+     "gene": "HLA-B",
+     "level": "A",
+     "fdaLabel": "Testing Required"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251444"
+  },
+  "194000": {
+   "drug": "capecitabine",
+   "genes": [
+    {
+     "gene": "DPYD",
+     "level": "A",
+     "fdaLabel": "Testing Required"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251462"
+  },
+  "195085": {
+   "drug": "efavirenz",
+   "genes": [
+    {
+     "gene": "CYP2B6",
+     "level": "A",
+     "fdaLabel": "Informative PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251463"
+  },
+  "266856": {
+   "drug": "divalproex sodium",
+   "genes": [
+    {
+     "gene": "POLG",
+     "level": "A/B",
+     "fdaLabel": "Testing Required"
+    }
+   ]
+  },
+  "283821": {
+   "drug": "rasburicase",
+   "genes": [
+    {
+     "gene": "G6PD",
+     "level": "A",
+     "fdaLabel": "Testing Required"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251450"
+  },
+  "301542": {
+   "drug": "rosuvastatin",
+   "genes": [
+    {
+     "gene": "ABCG2",
+     "level": "A"
+    },
+    {
+     "gene": "SLCO1B1",
+     "level": "A",
+     "fdaLabel": "Informative PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166264281"
+  },
+  "321988": {
+   "drug": "escitalopram",
+   "genes": [
+    {
+     "gene": "CYP2C19",
+     "level": "A",
+     "fdaLabel": "Informative PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251452"
+  },
+  "343047": {
+   "drug": "atazanavir",
+   "genes": [
+    {
+     "gene": "UGT1A1",
+     "level": "A"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251453"
+  },
+  "401713": {
+   "drug": "carglumic acid",
+   "genes": [
+    {
+     "gene": "NAGS",
+     "level": "B"
+    }
+   ]
+  },
+  "816346": {
+   "drug": "dexlansoprazole",
+   "genes": [
+    {
+     "gene": "CYP2C19",
+     "level": "B",
+     "fdaLabel": "Informative PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251441"
+  },
+  "861634": {
+   "drug": "pitavastatin",
+   "genes": [
+    {
+     "gene": "SLCO1B1",
+     "level": "A"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166264281"
+  },
+  "901805": {
+   "drug": "velaglucerase alfa",
+   "genes": [
+    {
+     "gene": "GBA",
+     "level": "A/B"
+    }
+   ]
+  },
+  "1011650": {
+   "drug": "pegloticase",
+   "genes": [
+    {
+     "gene": "G6PD",
+     "level": "A",
+     "fdaLabel": "Testing Required"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251450"
+  },
+  "1243041": {
+   "drug": "ivacaftor",
+   "genes": [
+    {
+     "gene": "CFTR",
+     "level": "A",
+     "fdaLabel": "Testing Required"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251449"
+  },
+  "1455099": {
+   "drug": "vortioxetine",
+   "genes": [
+    {
+     "gene": "CYP2D6",
+     "level": "A",
+     "fdaLabel": "Actionable PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251452"
+  },
+  "1543543": {
+   "drug": "belinostat",
+   "genes": [
+    {
+     "gene": "UGT1A1",
+     "level": "B",
+     "fdaLabel": "Actionable PGx"
+    }
+   ]
+  },
+  "1547220": {
+   "drug": "eliglustat",
+   "genes": [
+    {
+     "gene": "CYP2D6",
+     "level": "A/B",
+     "fdaLabel": "Testing Required"
+    }
+   ]
+  },
+  "1739745": {
+   "drug": "brivaracetam",
+   "genes": [
+    {
+     "gene": "CYP2C19",
+     "level": "B",
+     "fdaLabel": "Actionable PGx"
+    }
+   ]
+  },
+  "2049549": {
+   "drug": "plazomicin",
+   "genes": [
+    {
+     "gene": "MT-RNR1",
+     "level": "A",
+     "fdaLabel": "Actionable PGx"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251466"
+  },
+  "2054023": {
+   "drug": "tafenoquine",
+   "genes": [
+    {
+     "gene": "G6PD",
+     "level": "A",
+     "fdaLabel": "Testing Required"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251450"
+  },
+  "2121085": {
+   "drug": "siponimod",
+   "genes": [
+    {
+     "gene": "CYP2C9",
+     "level": "A",
+     "fdaLabel": "Testing Required"
+    }
+   ]
+  },
+  "2197878": {
+   "drug": "pitolisant",
+   "genes": [
+    {
+     "gene": "CYP2D6",
+     "level": "A",
+     "fdaLabel": "Actionable PGx"
+    }
+   ]
+  },
+  "2392230": {
+   "drug": "oliceridine",
+   "genes": [
+    {
+     "gene": "CYP2D6",
+     "level": "A/B",
+     "fdaLabel": "Actionable PGx"
+    }
+   ]
+  },
+  "NA": {
+   "drug": "ribostamycin",
+   "genes": [
+    {
+     "gene": "MT-RNR1",
+     "level": "A"
+    }
+   ],
+   "url": "https://www.clinpgx.org/guideline/PA166251466"
+  }
+ }
+}
