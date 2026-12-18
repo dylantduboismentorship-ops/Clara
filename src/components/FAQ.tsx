@@ -18,7 +18,11 @@ const FAQS = [
   },
   {
     q: 'Is Clara a doctor?',
-    a: "No. Clara is a health assistant, not a doctor or pharmacist. Clara explains medical words, keeps your appointments and medicines organized, and shows what the FDA labels say about your medicines together. Medical decisions stay between you, your doctor and your pharmacist.",
+    a: "No. Clara is an AI assistant, not a doctor, nurse or pharmacist, and nothing Clara says is medical advice. Clara explains medical words, keeps your appointments and medicines organized, and shows what the FDA labels say about your medicines together. Medical decisions stay between you, your doctor and your pharmacist.",
+  },
+  {
+    q: 'Can I rely on Clara to make medical decisions?',
+    a: "No. Clara helps you understand and organize your care, but AI can be wrong or incomplete. Before you start, stop or change any medicine or treatment, or decide anything about your health, talk to your own doctor or pharmacist. If you think you're having an emergency, call 911. When you create an account, you agree to our Terms of Use and Medical Disclaimer, which you can read at the bottom of any page.",
   },
   {
     q: 'How does the medication check work?',

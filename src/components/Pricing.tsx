@@ -181,7 +181,11 @@ export default function Pricing() {
           {note}
         </p>
       )}
-      <p className="mt-5 text-center text-[13px] text-steel">Secure payment by Stripe. Cancel anytime from your plan page.</p>
+      <p className="mt-5 text-center text-[13px] text-steel">
+        Secure payment by Stripe. Cancel anytime from your plan page. By subscribing, you agree to the{' '}
+        <a href="#/terms" className="text-link hover:underline">Terms of Use and Medical Disclaimer</a>. Clara is not a doctor and does not
+        give medical advice.
+      </p>
       <SignInDialog
         open={signIn}
         onClose={() => {

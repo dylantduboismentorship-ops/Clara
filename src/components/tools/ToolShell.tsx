@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { ArrowLeft, Volume2, VolumeX } from 'lucide-react'
 import { SignInPanel } from '../SignIn'
+import { DisclaimerCard } from '../Disclaimer'
 import { useSession } from '../../lib/auth'
 import { accountsEnabled } from '../../lib/supabase'
 import { canSpeak, speak, useSpeaking, useVoiceFailed, useVoiceReady } from '../../lib/speak'
@@ -11,12 +12,15 @@ export function ToolShell({
   iconClass,
   title,
   intro,
+  notice = true,
   children,
 }: {
   icon: ReactNode
   iconClass?: string
   title: string
   intro: ReactNode
+  /** The "not medical advice" notice under the intro. On by default. */
+  notice?: boolean
   children: ReactNode
 }) {
   return (
@@ -29,6 +33,7 @@ export function ToolShell({
           <span className={`flex h-12 w-12 items-center justify-center rounded-full bg-white print:hidden ${iconClass ?? ''}`}>{icon}</span>
           <h1 className="mt-5 font-display text-[34px] font-semibold leading-[1.1] text-ink sm:text-[44px]">{title}</h1>
           <p className="mt-3 max-w-[620px] text-[17px] leading-[1.5] text-muted sm:text-[19px] print:hidden">{intro}</p>
+          {notice && <DisclaimerCard className="mt-6" />}
         </section>
         {children}
       </div>

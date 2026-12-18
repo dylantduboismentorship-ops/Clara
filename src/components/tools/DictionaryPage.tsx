@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, BookOpen, ChevronDown, ExternalLink, Loader2, Search, Volume2, X } from 'lucide-react'
 import BuddyAvatar from '../BuddyAvatar'
+import { DisclaimerCard } from '../Disclaimer'
 import { SOURCES, getEntry, loadMeta, search, type Entry, type Hit } from '../../lib/dictionary'
 
 const EXAMPLES = ['A1C', 'Echocardiogram', 'Benign', 'Edema', 'Ejection fraction', 'Colonoscopy', 'Neuropathy', 'Biopsy']
@@ -88,6 +89,7 @@ export default function DictionaryPage({ onAsk }: { onAsk: () => void }) {
             Type any word your doctor used. Plain-English definitions from the National Library of Medicine and the National Cancer
             Institute{terms ? `, ${terms.toLocaleString()} terms in all` : ''}.
           </p>
+          <DisclaimerCard className="mt-6" />
 
           {/* search */}
           <div className="relative mt-8">

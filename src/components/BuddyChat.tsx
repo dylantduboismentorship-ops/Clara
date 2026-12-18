@@ -165,7 +165,7 @@ export default function BuddyChat({
             <ArrowUp className="h-5 w-5" />
           </button>
         </form>
-        <p className="px-5 pb-3 text-center text-[11px] text-steel">Preview · Clara is a health assistant, not a doctor</p>
+        <p className="px-5 pb-3 text-center text-[11px] text-steel">Clara is not a doctor, and nothing here is medical advice. In an emergency, call 911.</p>
       </div>
     </>
   )

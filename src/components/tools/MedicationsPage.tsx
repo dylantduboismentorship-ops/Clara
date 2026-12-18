@@ -16,6 +16,7 @@ import {
   Trash2,
 } from 'lucide-react'
 import BuddyAvatar from '../BuddyAvatar'
+import { DisclaimerCard } from '../Disclaimer'
 import { useCareTeam } from '../../lib/careTeam'
 import { geneNotes, useMedCheck } from '../../lib/meds/useMedCheck'
 import { loadDrugNames, prettyName, resolveIngredients, suggestNames, type Med } from '../../lib/meds/sources'
@@ -48,6 +49,7 @@ export default function MedicationsPage({ onAsk }: { onAsk: () => void }) {
             Add everything you take: prescriptions, over-the-counter medicines and supplements. Clara checks the official FDA labels
             to see how they work together.
           </p>
+          <DisclaimerCard className="mt-6" />
         </section>
 
         <AddMed onAdd={(m) => update((t) => ({ meds: [...t.meds, m] }))} existing={meds} />
@@ -175,8 +177,8 @@ export default function MedicationsPage({ onAsk }: { onAsk: () => void }) {
           ), drug names and classes from the National Library of Medicine (
           <a href="https://www.nlm.nih.gov/research/umls/rxnorm/" target="_blank" rel="noopener noreferrer" className="text-link hover:underline">RxNorm</a>
           ), and gene guidance from{' '}
-          <a href="https://cpicpgx.org" target="_blank" rel="noopener noreferrer" className="text-link hover:underline">CPIC</a>. This is information, not medical
-          advice, and it may not include every interaction. Always check with your pharmacist or doctor before starting, stopping or
+          <a href="https://cpicpgx.org" target="_blank" rel="noopener noreferrer" className="text-link hover:underline">CPIC</a>. Clara is an AI assistant, not a pharmacist or
+          doctor. This is information, not medical advice, and it may not include every interaction. Always check with your pharmacist or doctor before starting, stopping or
           changing any medicine.
         </footer>
       </div>

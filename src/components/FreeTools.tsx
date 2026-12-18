@@ -1,5 +1,6 @@
 import { BookOpen, ChevronRight, Pill } from 'lucide-react'
 import { H2, Kicker, Lead, Reveal, Section, TINTS, type Tint } from './ui'
+import { DisclaimerLine } from './Disclaimer'
 
 const TOOLS: { href: string; icon: typeof Pill; tint: Tint; title: string; body: string; cta: string }[] = [
   {
@@ -48,6 +49,7 @@ export default function FreeTools() {
           </Reveal>
         ))}
       </div>
+      <DisclaimerLine className="mx-auto mt-8 max-w-2xl text-center" />
     </Section>
   )
 }

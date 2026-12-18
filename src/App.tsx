@@ -19,9 +19,12 @@ import MedicationsPage from './components/tools/MedicationsPage'
 import LabsPage from './components/tools/LabsPage'
 import VisitPage from './components/tools/VisitPage'
 import PlanPage from './components/tools/PlanPage'
+import TermsPage from './components/tools/TermsPage'
+import TermsGate from './components/TermsGate'
+import { DisclaimerBar } from './components/Disclaimer'
 import type { PromptId } from './content/buddyScript'
 
-type Route = 'home' | 'setup' | 'dictionary' | 'medications' | 'labs' | 'visit' | 'plan'
+type Route = 'home' | 'setup' | 'dictionary' | 'medications' | 'labs' | 'visit' | 'plan' | 'terms'
 const routeOf = (): Route => {
   const h = location.hash
   if (h.startsWith('#/setup')) return 'setup'
@@ -30,6 +33,7 @@ const routeOf = (): Route => {
   if (h.startsWith('#/labs')) return 'labs'
   if (h.startsWith('#/visit')) return 'visit'
   if (h.startsWith('#/plan')) return 'plan'
+  if (h.startsWith('#/terms')) return 'terms'
   return 'home'
 }
 
@@ -72,6 +76,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-white font-sans text-ink">
+      <DisclaimerBar />
       <Nav />
       {route === 'setup' ? (
         <SetupFlow onAsk={openChat} />
@@ -85,6 +90,8 @@ export default function App() {
         <VisitPage onAsk={openChat} />
       ) : route === 'plan' ? (
         <PlanPage />
+      ) : route === 'terms' ? (
+        <TermsPage />
       ) : (
         <>
           <main>
@@ -105,6 +112,8 @@ export default function App() {
         </>
       )}
       <BuddyChat open={chatOpen} onOpenChange={setChatOpen} seed={seed} />
+      {/* Read the Terms freely; everywhere else, an account that hasn't agreed is asked to first */}
+      <TermsGate paused={route === 'terms'} />
     </div>
   )
 }

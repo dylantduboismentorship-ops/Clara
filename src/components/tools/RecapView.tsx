@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { AlertTriangle, CalendarPlus, Check, Pill, Plus, Printer } from 'lucide-react'
 import { ReadAloud, longDate } from './ToolShell'
+import { DisclaimerLine } from '../Disclaimer'
 import { useCareTeam } from '../../lib/careTeam'
 import { prettyName, resolveIngredients } from '../../lib/meds/sources'
 import type { MedChange, Recap } from '../../lib/healthTypes'
@@ -169,6 +170,8 @@ export function RecapView({
           </ul>
         </Section>
       )}
+
+      <DisclaimerLine className="px-1" />
     </article>
   )
 }

@@ -151,7 +151,7 @@ export function Debrief({ visitId, example }: { visitId?: string; example?: Chat
           {busy ? <Loader2 className="h-5 w-5 animate-spin" /> : <ArrowUp className="h-5 w-5" />}
         </button>
       </form>
-      <p className="mt-3 text-[12px] text-steel">Clara goes by what was said in your visit. She can't diagnose or change your treatment; your doctor's office can.</p>
+      <p className="mt-3 text-[12px] text-steel">Clara is an AI assistant, not a doctor, and her answers are not medical advice. She goes by what was said in your visit and can't diagnose or change your treatment; your doctor's office can. In an emergency, call 911.</p>
     </section>
   )
 }

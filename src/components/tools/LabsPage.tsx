@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AlertOctagon, Camera, ChevronDown, ChevronRight, FileText, FlaskConical, Loader2, Printer, Trash2, Upload } from 'lucide-react'
 import BuddyAvatar from '../BuddyAvatar'
+import { DisclaimerLine } from '../Disclaimer'
 import { AccountGate, ExampleBanner, Fine, ReadAloud, ToolShell, UpgradeCard, isLimit, longDate } from './ToolShell'
 import { SAMPLE_LAB } from '../../content/samples'
 import { checkLabFiles, deleteLab, getLab, listLabs, uploadLab, useAllowance, useWatch } from '../../lib/health'
@@ -350,6 +351,8 @@ export function LabReportView({ report, id, onAsk }: { report: LabReport; id: st
           </div>
         </section>
       )}
+
+      <DisclaimerLine className="px-1" />
     </article>
   )
 }

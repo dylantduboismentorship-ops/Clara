@@ -23,6 +23,9 @@ const SUPABASE_STUB = `
     $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
   grant usage on schema auth to anon, authenticated, service_role;
   grant execute on function auth.uid() to anon, authenticated, service_role;
+  create function auth.jwt() returns jsonb language sql stable as
+    $$ select coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb $$;
+  grant execute on function auth.jwt() to anon, authenticated, service_role;
   create schema storage;
   create table storage.buckets (id text primary key, name text, public boolean, file_size_limit bigint, allowed_mime_types text[]);
   create table storage.objects (id uuid primary key default gen_random_uuid(), bucket_id text, name text, owner uuid);
@@ -47,11 +50,12 @@ async function rows<T = Record<string, unknown>>(sql: string, params: unknown[] 
 }
 
 async function as<T>(user: string, fn: () => Promise<T>): Promise<T> {
-  await db.exec(`set role authenticated; select set_config('request.jwt.claim.sub', '${user}', false);`)
+  const claims = JSON.stringify({ sub: user, email: user === A ? 'a@example.com' : 'b@example.com' })
+  await db.exec(`set role authenticated; select set_config('request.jwt.claim.sub', '${user}', false); select set_config('request.jwt.claims', '${claims}', false);`)
   try {
     return await fn()
   } finally {
-    await db.exec(`reset role; select set_config('request.jwt.claim.sub', '', false);`)
+    await db.exec(`reset role; select set_config('request.jwt.claim.sub', '', false); select set_config('request.jwt.claims', '', false);`)
   }
 }
 
@@ -292,5 +296,31 @@ describe('privacy (row-level security)', () => {
         ),
       ),
     ).rejects.toThrow(/row-level security/)
+  })
+})
+
+describe('terms of use agreements', () => {
+  const agree = "insert into terms_agreements (version, agreement_text, agreed_at) values ('2026-12-17', 'I understand...', now())"
+
+  it('records who agreed, their email, the version and the exact words', async () => {
+    await as(A, () => db.query(agree))
+    const [row] = await rows<{ user_id: string; email: string; version: string; agreement_text: string }>(`select * from terms_agreements`)
+    expect(row).toMatchObject({ user_id: A, email: 'a@example.com', version: '2026-12-17', agreement_text: 'I understand...' })
+    expect(await as(A, () => rows(`select id from terms_agreements`))).toHaveLength(1)
+    expect(await as(B, () => rows(`select id from terms_agreements`))).toHaveLength(0)
+  })
+
+  it("won't let anyone agree for someone else or under another email", async () => {
+    await expect(as(B, () => db.query(`insert into terms_agreements (user_id, version, agreement_text) values ($1, 'v', 't')`, [A]))).rejects.toThrow(/row-level security/)
+    await expect(as(A, () => db.query(`insert into terms_agreements (email, version, agreement_text) values ('someone@else.com', 'v', 't')`))).rejects.toThrow(/row-level security/)
+  })
+
+  it('keeps every agreement as it was: no edits, no deletes, even after the account is gone', async () => {
+    await as(A, () => db.query(agree))
+    await as(A, () => db.query(`update terms_agreements set version = 'changed'`).catch(() => null))
+    await as(A, () => db.query(`delete from terms_agreements`).catch(() => null))
+    expect(await rows(`select version from terms_agreements`)).toEqual([{ version: '2026-12-17' }])
+    await db.query(`delete from auth.users where id = $1`, [A])
+    expect(await rows(`select user_id, email from terms_agreements`)).toEqual([{ user_id: null, email: 'a@example.com' }])
   })
 })

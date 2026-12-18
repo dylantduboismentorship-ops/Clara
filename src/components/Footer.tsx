@@ -47,6 +47,7 @@ export function FinalCTA() {
             </button>
           </form>
         )}
+        <p className="mt-6 text-[13px] text-steel">Clara is an AI assistant, not a doctor, and does not give medical advice.</p>
       </div>
     </section>
   )
@@ -57,10 +58,14 @@ export default function Footer() {
     <footer className="bg-mist px-5 pb-10 pt-8 sm:px-8">
       <div className="mx-auto max-w-[1080px] pt-0 text-[12px] leading-[1.6] text-muted">
         <p>
-          {BRAND.assistant} is an AI health assistant, not a doctor or pharmacist. {BRAND.assistant} does not diagnose,
-          treat or give medical advice. Medication information comes from FDA drug labels and may not include every
-          interaction. Never start, stop or change a medicine without talking to your doctor or pharmacist. In an
-          emergency, call 911.
+          <span className="font-semibold text-ink">Medical disclaimer.</span> {BRAND.assistant} is an AI health assistant, not a
+          doctor, nurse or pharmacist, and {BRAND.name} is not a health care provider. Nothing on this site, and nothing{' '}
+          {BRAND.assistant} says, writes or reads aloud, is medical advice, a diagnosis or a treatment plan. It is general
+          information only and can be wrong or incomplete. Medication information comes from FDA drug labels and may not include
+          every interaction. Never start, stop or change a medicine, and never delay or ignore advice from your doctor, because of
+          something you read here. Always talk to your doctor or pharmacist before making any health decision. You are
+          responsible for the decisions you make. In an emergency, call 911. For a mental health crisis, call or text 988.{' '}
+          <a href="#/terms" className="text-link hover:underline">Read the full Terms of Use and Medical Disclaimer</a>.
         </p>
         <p className="mt-3">
           Statistics on this page come from KFF and The Commonwealth Fund. Examples shown are illustrative.
@@ -74,7 +79,7 @@ export default function Footer() {
               </a>
             ))}
             <a href="#" className="text-ink/80 hover:text-ink hover:underline">Privacy</a>
-            <a href="#" className="text-ink/80 hover:text-ink hover:underline">Terms</a>
+            <a href="#/terms" className="text-ink/80 hover:text-ink hover:underline">Terms &amp; Medical Disclaimer</a>
           </nav>
         </div>
       </div>

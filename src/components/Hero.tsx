@@ -102,6 +102,9 @@ export default function Hero({ onAsk }: { onAsk: () => void }) {
             Ask Clara a question
           </button>
         </div>
+        <p className="fade-up mx-auto mt-4 max-w-xl text-[13px] text-[#6e6e73]" style={enter(550)}>
+          Clara is an AI health assistant, not a doctor. Nothing she says is medical advice.
+        </p>
 
         {/* The stage: Clara front and center */}
         <div className="relative mx-auto mt-10 max-w-[1080px] lg:mt-6 lg:h-[540px]">

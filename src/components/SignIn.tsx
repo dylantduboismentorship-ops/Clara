@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, Loader2, Mail, X } from 'lucide-react'
 import BuddyAvatar from './BuddyAvatar'
+import { AgreementCheckbox } from './Agreement'
+import { rememberAgreement } from '../lib/terms'
 import { sendCode, verifyCode } from '../lib/auth'
 import { accountsEnabled, supabase } from '../lib/supabase'
 
@@ -14,6 +16,7 @@ export function SignInPanel({ onDone, intro }: { onDone?: () => void; intro?: st
   const [stage, setStage] = useState<'email' | 'code'>('email')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [agreed, setAgreed] = useState(false)
   const codeRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -62,7 +65,9 @@ export function SignInPanel({ onDone, intro }: { onDone?: () => void; intro?: st
       className="text-left"
       onSubmit={(e) => {
         e.preventDefault()
+        if (!agreed) return
         run(async () => {
+          rememberAgreement(email)
           await sendCode(email)
           setStage('code')
         })
@@ -82,12 +87,15 @@ export function SignInPanel({ onDone, intro }: { onDone?: () => void; intro?: st
           className={field}
         />
       </label>
+      <div className="mt-4">
+        <AgreementCheckbox checked={agreed} onChange={setAgreed} />
+      </div>
       {error && <p className="mt-3 text-[15px] text-[#c4314b]" role="alert">{error}</p>}
-      <button type="submit" disabled={busy || !email} className={`${button} mt-4`}>
+      <button type="submit" disabled={busy || !email || !agreed} className={`${button} mt-4`}>
         {busy ? <Loader2 className="h-5 w-5 animate-spin" /> : <Mail className="h-5 w-5" />}
         Email me a sign-in link
       </button>
-      <p className="mt-3 text-center text-[13px] text-steel">New here? This creates your account. No password needed.</p>
+      <p className="mt-3 text-center text-[13px] text-steel">New here? This creates your account. No password needed. You'll need to tick the box above to continue.</p>
     </form>
   ) : (
     <form
