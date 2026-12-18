@@ -7,6 +7,22 @@ import { LEGAL } from '../../content/legal'
 const A = BRAND.assistant
 const CO = LEGAL.company
 
+function SupportContact() {
+  return LEGAL.supportEmail ? (
+    <a href={`mailto:${LEGAL.supportEmail}`} className="font-semibold text-link hover:underline">
+      {LEGAL.supportEmail}
+    </a>
+  ) : (
+    <span className="font-semibold">[support email address]</span>
+  )
+}
+
+const PLAN_LINK = (
+  <a href="#/plan" className="font-semibold text-link hover:underline">
+    Your plan → Manage plan and billing
+  </a>
+)
+
 // TODO before launch: have a Florida health-care attorney review this page.
 const SECTIONS: { title: string; body: ReactNode }[] = [
   {
@@ -143,12 +159,48 @@ const SECTIONS: { title: string; body: ReactNode }[] = [
     ),
   },
   {
-    title: '13. Plans and billing',
+    title: '13. Plans, billing and refunds',
     body: (
-      <p>
-        Paid plans renew each month until you cancel. Payments are handled by Stripe. You can cancel at any time from your plan
-        page, and your plan stays active until the end of the period you paid for.
-      </p>
+      <>
+        <p>
+          <strong>How billing works.</strong> When you choose a paid plan, you authorize {CO} to charge your card the monthly price
+          shown on our Pricing page when you subscribe, plus any tax that applies, on the day you subscribe and again on the same
+          day each month. <strong>Your plan renews automatically every month until you cancel.</strong> Payments are processed by
+          Stripe. We never see or store your full card number.
+        </p>
+        <p>
+          <strong>Cancelling.</strong> You can cancel at any time, online, from {PLAN_LINK}. You do not need to call or email
+          anyone. Cancelling stops all future charges. Your plan stays active until the end of the month you already paid for, and
+          then it ends.
+        </p>
+        <p>
+          <strong>Refunds.</strong> Because you can cancel at any time and keep your plan through the month you paid for, payments
+          are not refundable, and we do not give refunds or credits for partial months or unused time. We will refund you in full
+          if you were charged twice for the same month, charged after you cancelled, or charged by mistake. To ask for a refund,
+          email <SupportContact /> within 60 days of the charge. Approved refunds go back to the card you paid with and usually
+          appear within 5 to 10 business days. We may give a refund in other cases at our discretion, and doing so once does not
+          oblige us to do it again.
+        </p>
+        <p>
+          <strong>Switching plans.</strong> You can move between Individual and Family at any time from {PLAN_LINK}. The price
+          difference for the rest of your current month is added to your next bill when you move up, or credited toward your next
+          bill when you move down. Credits are not paid out as cash.
+        </p>
+        <p>
+          <strong>Deleting your account.</strong> Deleting your account ends your paid plan right away and stops all future
+          charges. Any time left in the month you paid for is not refunded. If you want to keep using {A} until the end of the
+          month, cancel your plan first and delete your account after it ends.
+        </p>
+        <p>
+          <strong>Price changes.</strong> If we change the price of your plan, we will tell you at least 30 days before the new
+          price applies to you. It starts with your next monthly charge after that notice. If you do not want to pay the new price,
+          you can cancel before then.
+        </p>
+        <p>
+          <strong>Questions about a charge.</strong> If a charge looks wrong, please email <SupportContact /> first. We can usually
+          fix it faster than a dispute through your bank.
+        </p>
+      </>
     ),
   },
   {
@@ -171,7 +223,17 @@ const SECTIONS: { title: string; body: ReactNode }[] = [
     ),
   },
   {
-    title: '16. If part of these terms cannot be enforced',
+    title: '16. Your privacy',
+    body: (
+      <p>
+        How we collect, use, share and protect your information, including your health information, is explained in our{' '}
+        <a href="#/privacy" className="font-semibold text-link hover:underline">Privacy Policy</a>, which is part of these terms.
+        You can delete your account and everything in it at any time from your plan page.
+      </p>
+    ),
+  },
+  {
+    title: '17. If part of these terms cannot be enforced',
     body: (
       <p>
         If any part of these terms is found unenforceable, that part will be enforced to the greatest extent allowed and the rest
