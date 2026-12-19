@@ -17,9 +17,9 @@ export const LEGAL = {
   effective: 'December 18, 2026',
   privacyEffective: 'December 18, 2026',
   /** Where people send privacy requests. Empty shows a placeholder on the Privacy Policy. */
-  privacyEmail: '',
+  privacyEmail: 'support@hiclara.net',
   /** Where people send billing and refund questions. Empty shows a placeholder in the Terms. */
-  supportEmail: '',
+  supportEmail: 'support@hiclara.net',
 }
 
 export const TERMS_VERSION = '2026-12-18.3'
