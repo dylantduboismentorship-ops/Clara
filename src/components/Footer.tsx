@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { CircleCheck } from 'lucide-react'
 import BuddyAvatar from './BuddyAvatar'
 import { BRAND, NAV_LINKS } from '../content/brand'
+import { LEGAL } from '../content/legal'
 
 export function FinalCTA() {
   const [email, setEmail] = useState('')
@@ -72,7 +73,7 @@ export default function Footer() {
           Statistics on this page come from KFF and The Commonwealth Fund. Examples shown are illustrative.
         </p>
         <div className="mt-6 flex flex-col gap-4 border-t border-hairline pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {BRAND.name}. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {BRAND.name}, operated by {LEGAL.company}. All rights reserved.</p>
           <nav className="flex flex-wrap gap-x-5 gap-y-2">
             {NAV_LINKS.map((l) => (
               <a key={l.href} href={l.href} className="text-ink/80 hover:text-ink hover:underline">

@@ -11,18 +11,19 @@ import { BRAND } from './brand'
  * When you change the Terms in a meaningful way, change TERMS_VERSION: everyone is asked to agree again.
  */
 export const LEGAL = {
-  company: BRAND.name,
+  /** The legal company that runs In Your Corner and Clara. Must match the Twilio and Stripe registrations. */
+  company: 'DuBois Enterprises, LLC',
   state: 'Florida',
   venue: 'Hillsborough County, Florida',
-  effective: 'December 18, 2026',
-  privacyEffective: 'December 18, 2026',
+  effective: 'December 19, 2026',
+  privacyEffective: 'December 19, 2026',
   /** Where people send privacy requests. Empty shows a placeholder on the Privacy Policy. */
   privacyEmail: 'support@hiclara.net',
   /** Where people send billing and refund questions. Empty shows a placeholder in the Terms. */
   supportEmail: 'support@hiclara.net',
 }
 
-export const TERMS_VERSION = '2026-12-18.3'
+export const TERMS_VERSION = '2026-12-19.1'
 
 /** The one-line disclaimer used across the site. */
 export const NOT_MEDICAL_ADVICE = `${BRAND.assistant} is an AI assistant, not a doctor, nurse or pharmacist. Nothing on this site is medical advice. Always check with your doctor or pharmacist before making any health decision. In an emergency, call 911.`

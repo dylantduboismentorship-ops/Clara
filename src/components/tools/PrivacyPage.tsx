@@ -42,7 +42,7 @@ const SECTIONS: { title: string; body: ReactNode }[] = [
     body: (
       <>
         <p>
-          This policy explains how {CO} ("we", "us") collects, uses, shares and protects information when you use {A} and this
+          This policy explains how {CO} ("we", "us"), the company that operates {BRAND.name} and {A}, collects, uses, shares and protects information when you use {A} and this
           website. It includes our Consumer Health Data Privacy Policy (section 10).
         </p>
         <p>

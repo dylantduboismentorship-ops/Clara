@@ -272,6 +272,9 @@ export default function TermsPage() {
           Please read these terms carefully. By creating an account or using {A}, you agree to them, including the release, hold
           harmless and limitation of liability in sections 8 through 11. If you do not agree, do not use {A}.
         </p>
+        <p className="mt-4 text-[15px] leading-[1.6] text-steel">
+          {BRAND.name} and {A} are operated by {CO}. In these terms, "{CO}", "we" and "us" mean that company.
+        </p>
         <div className="mt-8 space-y-8">
           {SECTIONS.map((s) => (
             <section key={s.title}>
